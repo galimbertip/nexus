@@ -2,9 +2,9 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.1.2.0
+   Un'app GPverse · firmata GPverse · V.1.3.0
    (c) GPverse. Tutti i diritti riservati.
-   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2lhWFdcQw==
+   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2lhWFZcQw==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
   ============================================================
 -->
@@ -15,7 +15,7 @@
 <title>GPverse Nexus</title>
 <meta name="claude:search" content="GPverse Nexus è un raccoglitore di app: una sola schermata da cui aprire tutte le app e i giochi GPverse, divisi in categorie. Si cercano le app, si aprono con un tocco, si spostano da una categoria all'altra e se ne aggiungono di nuove. Look scuro al neon ciano, rosa e giallo, con icone a mattonella come la schermata Home di un telefono o un launcher.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.1.2.0">
+<meta name="generator" content="GPverse Nexus V.1.3.0">
 <meta name="theme-color" content="#07060f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060f'/%3E%3Cpath d='M32 7 54 19.5v25L32 57 10 44.5v-25Z' fill='none' stroke='%23ff3ea5' stroke-width='4'/%3E%3Cpath d='M32 15 47 23.5v17L32 49 17 40.5v-17Z' fill='%2322e4ff' opacity='.18'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='%2322e4ff'%3EGP%3C/text%3E%3Ccircle cx='54' cy='19.5' r='4' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -92,16 +92,9 @@ main{padding:18px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .app{position:relative;display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--card),#0e0b22);transition:border-color .15s,transform .15s}
 .app:hover{border-color:var(--c);transform:translateY(-2px)}
-.ic{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#07060f;
- background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 45%,#07060f));box-shadow:0 6px 18px -8px var(--c),inset 0 0 0 2px rgba(255,255,255,.18);position:relative}
-.ic::after{content:"";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
-.ic svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ic svg .f{fill:currentColor;stroke:none}
-.ic.s{width:40px;height:40px;border-radius:12px}.ic.s::after{display:none}
-.icopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
-.icopts button{height:52px;padding:0;display:grid;place-items:center;--c:#22e4ff}
-.icopts button .ic{width:40px;height:40px;border-radius:12px}.icopts button .ic::after{display:none}
-.icopts button.on{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan)}
+.ic{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 6px 18px -8px var(--c),0 0 0 1px rgba(255,255,255,.08)}
+.ic img{width:100%;height:100%;display:block;object-fit:cover}
+.ic.s{width:40px;height:40px;border-radius:11px}
 .app .t{flex:1}
 .app h3{font-size:21px;font-weight:700}
 .app p{margin:2px 0 0;color:var(--mut);font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -164,7 +157,8 @@ footer b{color:var(--ink)}
   <label for="aName">Nome</label><input id="aName" required maxlength="40" placeholder="Es. Nuova app GPverse">
   <label for="aUrl">Link dell'app</label><input id="aUrl" required type="url" placeholder="https://claude.ai/artifact/…">
   <label for="aDesc">Descrizione breve</label><input id="aDesc" maxlength="120" placeholder="A cosa serve, in una riga">
-  <label id="aIcL">Icona</label><div class="icopts" id="aIc" role="radiogroup" aria-labelledby="aIcL"></div>
+  <label for="aIcon">Link dell'icona dell'app (facoltativo)</label><input id="aIcon" type="url" placeholder="https://galimbertip.github.io/…/icons/icon-192.png">
+  <p class="hint">È l'icona che l'app ha già (di solito icons/icon-192.png). Se la lasci vuota uso il logo GPverse.</p>
   <label for="aCat">In quale categoria la metto?</label><select id="aCat"></select>
   <div id="aNewWrap" hidden><label for="aNew">Nome della nuova categoria</label><input id="aNew" maxlength="30"></div>
   <p class="msg" id="aMsg"></p>
@@ -200,9 +194,17 @@ footer b{color:var(--ink)}
 
 <script>
 {
-const VERSION = "1.2.0";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2lhWFdcQw==";
+const VERSION = "1.3.0";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2lhWFZcQw==";
 const CHANGELOG = [
+ {v:"1.3.0", d:"20/12/2026", items:[
+  "Il Nexus prende il posto di Arcade: tutti i giochi sono ora direttamente nei Giochi",
+  "Aggiunti Micro Rush, Nailcap, Saint Seiya: Sacro Imperio, D&D Alone, Ombra & Corona, Mare Alto, RIFTFALL, Masters of Eternia TCG e Gorilla 2026",
+  "Ogni app mostra la sua icona originale, la stessa che ha quando la installi",
+  "Le app che non hanno un'icona propria mostrano il logo GPverse",
+  "Quando aggiungi un'app puoi indicare il link della sua icona",
+  "Se avevi Arcade in un'altra categoria, sparisce da sola"
+ ]},
  {v:"1.2.0", d:"20/12/2026", items:[
   "Icone disegnate al posto delle iniziali: ogni app ha il suo simbolo",
   "Quando aggiungi un'app scegli anche la sua icona",
@@ -228,38 +230,22 @@ const CHANGELOG = [
 ];
 
 /* ---------- catalogo di partenza ---------- */
-/* ---------- icone (SVG 24×24, tratto) ---------- */
-const ICONS = {
- pad:'<path d="M6 9h12a4 4 0 0 1 3.9 4.8l-.6 3A2.5 2.5 0 0 1 17 17.5L15 15H9l-2 2.5a2.5 2.5 0 0 1-4.3-.7l-.6-3A4 4 0 0 1 6 9z"/><path d="M7 11.5v3M5.5 13h3"/><circle class="f" cx="16" cy="12" r="1"/><circle class="f" cx="18.3" cy="14" r="1"/>',
- ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.8 2.8-1.4 4.4H9.6l-1.4-4.4z"/><path d="M12 3v4.5M15.8 10.3l4.4-1.6M14.4 14.7l2.6 4M9.6 14.7l-2.6 4M8.2 10.3L3.8 8.7"/>',
- city:'<path d="M4 21V9l6-3v15M10 21V3h10v18M2 21h20"/><path d="M13 7h4M13 11h4M13 15h4M6 12h1.5M6 16h1.5"/>',
- clap:'<path d="M3 10h18v10H3z"/><path d="M3 10l.8-5L20.6 4l.4 3.2z"/><path d="M8 5l2 4.6M13 4.6l2 4.6M7 14h10M7 17h6"/>',
- plan:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 15h7v5M14 4v6h7"/><circle cx="16" cy="15" r="2"/>',
- masks:'<path d="M3 4h9v6a4.5 4.5 0 0 1-9 0z"/><path d="M12 9h9v6a4.5 4.5 0 0 1-9 0"/><path d="M5.5 7.5h1M8.5 7.5h1M5.5 11.5q2 1.5 4 0M14.5 12.5h1M17.5 12.5h1M14.5 17q2-1.5 4 0"/>',
- vinyl:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6a6 6 0 0 1 6 6M6 12a6 6 0 0 0 6 6"/>',
- disco:'<path d="M12 2v4"/><circle cx="12" cy="13" r="7"/><path d="M5 13h14M12 6c-2.6 3-2.6 11 0 14M12 6c2.6 3 2.6 11 0 14M6.4 9.5h11.2M6.4 16.5h11.2"/>',
- cam:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/><circle class="f" cx="6.5" cy="10" r="1.2"/>',
- mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',
- cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
- note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 11h8M8 14h8M8 17h5"/>',
- wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4 1 4M16 12h5v4h-5a2 2 0 0 1 0-4z"/>',
- fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2 21h14M6.5 7h5v4h-5z"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
- pot:'<path d="M4 11h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 11h20M9 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',
- lotus:'<circle cx="12" cy="5" r="2"/><path d="M12 20c-5 0-9-3-10-7 3 0 6 1 8 3M12 20c5 0 9-3 10-7-3 0-6 1-8 3M12 20c-3-2-4-6-4-9 2 1 4 3 4 5 0-2 2-4 4-5 0 3-1 7-4 9z"/>',
- piggy:'<path d="M4 12a7 6 0 0 1 12-4l3-2v4a6 6 0 0 1 2 3h1v3h-2a7 7 0 0 1-3 3v2h-3v-1H9v1H6v-2.5A6 6 0 0 1 4 12z"/><path d="M10 6.5h3"/><circle class="f" cx="16" cy="11" r="1"/>',
- cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 2 1 2 1 4M12 3c0 2 1 2 1 4"/>',
- cv:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 15.5c1-2 7-2 8 0M8 18h8"/>',
- music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
- star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8l-5.5 2.9 1.2-6.1-4.5-4.2 6.1-.8z"/>',
- tool:'<path d="M14.7 6.3a4 4 0 0 0 5.6 4.5l-9.8 9.8a2.1 2.1 0 0 1-3-3l9.8-9.8a4 4 0 0 0-2.6-1.5z"/><path d="M14.7 6.3L17 4l3 3-2.3 2.3"/>',
- heart:'<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',
- app:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
-};
-const ICON_OF = {arcade:"pad",novanta:"ball",dazero:"city",aiutoregista:"clap",stageplanner:"plan",palcoscenico:"masks",festalive:"vinyl",discoremix:"disco",studio:"cam",onair:"mic",engine:"cube",notes:"note",galleggi:"wallet",benzina:"fuel",cucina:"pot",fitmind:"lotus",salvadanaio:"piggy",piazzetta:"cup",cv:"cv"};
-const icon = a => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[a.ic] || ICONS[ICON_OF[a.id]] || ICONS.app}</svg>`;
+/* ---------- icone: quelle originali di ogni app (icons/apps/), il logo GPverse per chi non ne ha ---------- */
+const HAS_ICON = ["aiutoregista","benzina","cucina","dazero","engine","eternia","festalive","fitmind","galleggi","gorilla","nailcap","notes","novanta","ombra","onair","palcoscenico","riftfall","salvadanaio"];
+const DEF_ICON = "icons/apps/gpverse.webp";
+const iconSrc = a => a.icon ? a.icon : HAS_ICON.includes(a.id) ? `icons/apps/${a.id}.webp` : DEF_ICON;
+const icon = a => `<img src="${esc(iconSrc(a))}" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${DEF_ICON}'">`;
 const G = "https://galimbertip.github.io/";
 const APPS = [
- {id:"arcade",name:"GPverse Arcade",ab:"AR",c:"#ff3ea5",cat:"giochi",url:G+"Arcade/",desc:"La sala giochi: Micro Rush, Nailcap, Sacro Imperio, D&D Alone, Ombra & Corona, Mare Alto, RIFTFALL, Masters of Eternia, Gorilla 2026."},
+ {id:"microrush",name:"Micro Rush",c:"#ff7a3d",cat:"giochi",url:G+"Mocromachines-2026/",desc:"Corse di macchinine in miniatura sul tavolo di casa, come Micro Machines."},
+ {id:"nailcap",name:"Nailcap",c:"#3dff8a",cat:"giochi",url:G+"Lemmings2026/",desc:"Puzzle alla Lemmings: guida la folla di funghetti assegnando i ruoli."},
+ {id:"sacroimperio",name:"Saint Seiya: Sacro Imperio",c:"#ffd23f",cat:"giochi",url:"https://nested-sees-examinations-academy.trycloudflare.com/avventura/",desc:"GDR punta e clicca nel Grande Tempio. Gira sul PC di casa: dev'essere acceso."},
+ {id:"dndalone",name:"D&D Alone",c:"#ff5a6e",cat:"giochi",url:G+"D-Dalone/",desc:"Dungeons & Dragons in solitaria, con Claude come master. Serve la chiave API."},
+ {id:"ombra",name:"Ombra & Corona",c:"#e0a83a",cat:"giochi",url:G+"Ombra-Corona-/",desc:"Strategia in tempo reale 3D in un mondo fantasy dal sapore tolkieniano."},
+ {id:"marealto",name:"Mare Alto",c:"#22b8ff",cat:"giochi",url:G+"MareAlto/",desc:"Survival in un'Italia sommersa, 400 anni nel futuro."},
+ {id:"riftfall",name:"RIFTFALL",c:"#5aa0ff",cat:"giochi",url:G+"riftfall/",desc:"Robot giganti contro kaiju: accademia, rapporti e combattimenti in cabina."},
+ {id:"eternia",name:"Masters of Eternia TCG",c:"#b06aff",cat:"giochi",url:G+"master-of-eternia/",desc:"Duello di carte alla Magic a tema He-Man contro la CPU."},
+ {id:"gorilla",name:"Gorilla 2026",c:"#22e4ff",cat:"giochi",url:G+"Gorilla2026/",desc:"Duello di banane tra i grattacieli con lo spirito di Worms."},
  {id:"novanta",name:"Novanta",ab:"90",c:"#7c4dff",cat:"giochi",url:G+"GPcalcio/",desc:"Una vita intera nel calcio, dai Piccoli Amici alla Serie A."},
  {id:"dazero",name:"DaZero",ab:"DZ",c:"#3dff8a",cat:"giochi",url:G+"DaZero/",desc:"Crea la tua azienda da zero nella città di Vallerossa e falla crescere."},
  {id:"aiutoregista",name:"AiutoRegistApp",ab:"RG",c:"#e0384c",cat:"teatro",url:G+"AiutoRegistApp/",desc:"Il copione di regia: prove, decisioni e copioni per gli attori."},
@@ -294,7 +280,7 @@ const clean = o => {
  let cs = Array.isArray(o?.cats)&&o.cats.length ? o.cats.filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name)})) : DEF_CATS;
  if ((o?.v|0) < 2) cs = [...cs, ...DEF_CATS.filter(d=>!cs.some(c=>c.id===d.id))]; // dalla V.1.1.0: nuove categorie
  return {v:2, cats:cs, place:o?.place&&typeof o.place==="object"?o.place:{},
-  custom:Array.isArray(o?.custom)?o.custom.filter(a=>a&&a.id&&/^https:\/\//.test(a.url||"")).map(a=>({id:String(a.id),name:String(a.name||"App"),url:String(a.url),desc:String(a.desc||""),ic:ICONS[a.ic]?a.ic:"app",c:/^#[0-9a-f]{6}$/i.test(a.c)?a.c:"#22e4ff"})):[]};
+  custom:Array.isArray(o?.custom)?o.custom.filter(a=>a&&a.id&&/^https:\/\//.test(a.url||"")).map(a=>({id:String(a.id),name:String(a.name||"App"),url:String(a.url),desc:String(a.desc||""),icon:/^https:\/\//.test(a.icon||"")?String(a.icon):"",c:/^#[0-9a-f]{6}$/i.test(a.c)?a.c:"#22e4ff"})):[]};
 };
 
 const all = () => [...APPS, ...S.custom];
@@ -387,22 +373,18 @@ $("addBtn").onclick = ()=>{
  if (!guard()) return;
  $("aCat").innerHTML = `<option value="" disabled selected>Scegli una categoria…</option>` + S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("") + `<option value="_new">➕ Nuova categoria…</option>`;
  $("aNewWrap").hidden = true; $("aMsg").textContent = "";
- pickIc = "app"; drawIc();
  open("mAdd"); $("aName").focus();
 };
-let pickIc = "app";
-const PICK = ["app","pad","ball","music","vinyl","mic","cam","cube","note","tool","wallet","pot","lotus","heart","star","masks","clap","city","cup","cv"];
-function drawIc(){ $("aIc").innerHTML = PICK.map(k=>`<button type="button" role="radio" aria-checked="${k===pickIc}" aria-label="Icona ${k}" class="${k===pickIc?"on":""}" data-ic="${k}"><span class="ic"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></span></button>`).join(""); }
-$("aIc").addEventListener("click", e=>{ const b=e.target.closest("[data-ic]"); if(b){ pickIc=b.dataset.ic; drawIc(); } });
 $("aCat").onchange = ()=>{ $("aNewWrap").hidden = $("aCat").value!=="_new"; if(!$("aNewWrap").hidden) $("aNew").focus(); };
 $("fAdd").addEventListener("submit", e=>{
  e.preventDefault();
- const name=$("aName").value.trim(), url=$("aUrl").value.trim(), desc=$("aDesc").value.trim(); let cat=$("aCat").value;
+ const name=$("aName").value.trim(), url=$("aUrl").value.trim(), desc=$("aDesc").value.trim(), ic=$("aIcon").value.trim(); let cat=$("aCat").value;
  if (!/^https:\/\//.test(url)) return $("aMsg").textContent = "Il link deve iniziare con https://";
+ if (ic && !/^https:\/\//.test(ic)) return $("aMsg").textContent = "Il link dell'icona deve iniziare con https://";
  if (!cat) return $("aMsg").textContent = "Scegli in quale categoria metterla, o creane una nuova.";
  if (cat==="_new"){ const n=$("aNew").value.trim(); if(!n) return $("aMsg").textContent="Dai un nome alla nuova categoria."; cat=findOrMakeCat(n); }
  const id = uid("app");
- S.custom = [...S.custom, {id,name,url,desc,ic:pickIc,c:COLORS[S.custom.length%COLORS.length]}];
+ S.custom = [...S.custom, {id,name,url,desc,icon:ic,c:COLORS[S.custom.length%COLORS.length]}];
  S.place[id] = cat; save();
  e.target.reset(); $("mAdd").classList.remove("open");
 });

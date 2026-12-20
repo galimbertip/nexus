@@ -2,7 +2,7 @@
 
 Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e telefono, da cui si aprono tutte le altre, divise in categorie.
 
-**Versione attuale:** V.1.2.0 · App online: https://galimbertip.github.io/nexus/
+**Versione attuale:** V.1.3.0 · App online: https://galimbertip.github.io/nexus/
 
 > GPverse — Nexus — firmata GPverse
 
@@ -17,7 +17,7 @@ Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e tele
 - All'avvio, se la versione è cambiata, mostra le novità
 - Leggera: nessuna libreria, icone in CSS, le app non vengono caricate dentro il Nexus ma aperte nella loro pagina
 
-I giochi stanno in **GPverse Arcade**, che nel Nexus compare come una sola app.
+Il Nexus sostituisce GPverse Arcade: i giochi sono direttamente nella categoria Giochi.
 
 ## Installare
 
@@ -33,7 +33,7 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
 
 In `index.html`:
 
-1. aggiungi una voce nell'array `APPS` (`id`, `name`, `c` colore, `cat` categoria, `url`, `desc`) e la sua icona in `ICON_OF` (una chiave di `ICONS`, oppure un nuovo disegno SVG 24×24 in `ICONS`);
+1. aggiungi una voce nell'array `APPS` (`id`, `name`, `c` colore, `cat` categoria, `url`, `desc`) poi copia l'icona originale dell'app in `icons/apps/<id>.webp` (96×96) e aggiungi l'`id` in `HAS_ICON`; senza icona l'app mostra il logo GPverse;
 2. se serve una nuova categoria, aggiungila in `DEF_CATS`;
 3. alza `VERSION`, aggiungi la voce in `CHANGELOG` e in [CHANGELOG.md](CHANGELOG.md);
 4. alza il nome `CACHE` in `sw.js` con la stessa versione.
@@ -44,6 +44,7 @@ In `index.html`:
 index.html            app (pagina, catalogo, categorie, cronologia versioni)
 manifest.webmanifest  dati per l'installazione come app
 sw.js                 service worker (funzionamento offline)
-icons/                icone dell'app
+icons/                icone del Nexus
+icons/apps/           icone originali delle app
 CHANGELOG.md          cronologia versioni
 ```

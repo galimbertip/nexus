@@ -2,6 +2,14 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.1.3.0 — 20/12/2026
+- Il Nexus prende il posto di Arcade: tutti i giochi sono ora direttamente nei Giochi
+- Aggiunti Micro Rush, Nailcap, Saint Seiya: Sacro Imperio, D&D Alone, Ombra & Corona, Mare Alto, RIFTFALL, Masters of Eternia TCG e Gorilla 2026
+- Ogni app mostra la sua icona originale, la stessa che ha quando la installi
+- Le app che non hanno un'icona propria mostrano il logo GPverse
+- Quando aggiungi un'app puoi indicare il link della sua icona
+- Se avevi Arcade in un'altra categoria, sparisce da sola
+
 ## V.1.2.0 — 20/12/2026
 - Icone disegnate al posto delle iniziali: ogni app ha il suo simbolo
 - Quando aggiungi un'app scegli anche la sua icona
