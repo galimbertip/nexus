@@ -2,9 +2,9 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.2.1.0
+   Un'app GPverse · firmata GPverse · V.2.1.1
    (c) GPverse. Tutti i diritti riservati.
-   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFVcQw==
+   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFRcQg==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
   ============================================================
 -->
@@ -15,7 +15,7 @@
 <title>GPverse Nexus</title>
 <meta name="claude:search" content="GPverse Nexus è il raccoglitore di tutte le app e i giochi GPverse: a sinistra l'albero di categorie, sottocategorie e app, a destra l'app aperta dentro la finestra. Sul telefono il menù si apre con l'hamburger. Ha una sezione Consigli che segnala doppioni, app complementari e app poco usate. Look scuro professionale, simile a un launcher o a un IDE con barra laterale.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.2.1.0">
+<meta name="generator" content="GPverse Nexus V.2.1.1">
 <meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -276,9 +276,13 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 
 <script>
 {
-const VERSION = "2.1.0";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFRcQw==";
+const VERSION = "2.1.1";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFRcQg==";
 const CHANGELOG = [
+ {v:"2.1.1", d:"20/12/2026", items:[
+  "Corretto il collegamento a Sipario: ora apre galimbertip.github.io/SIpario/",
+  "Il consiglio «una sola app» ora riguarda solo le sottocategorie: Teatro con il solo Sipario va bene così"
+ ]},
  {v:"2.1.0", d:"20/12/2026", items:[
   "Nuova app Sipario nel Teatro: copione di regia, prova a voci e pianta del palco in un'app sola, divisa per ruoli",
   "Sipario prende il posto di AiutoRegistApp, Palcoscenico e Stage Planner, che escono dal Nexus"
@@ -341,7 +345,7 @@ const APPS = [
  {id:"gorilla",name:"Gorilla 2026",cat:"g-strategia",url:G+"Gorilla2026/",desc:"Duello di banane tra i grattacieli con lo spirito di Worms."},
  {id:"novanta",name:"Novanta",cat:"g-gestionali",url:G+"GPcalcio/",desc:"Una vita intera nel calcio, dai Piccoli Amici alla Serie A."},
  {id:"dazero",name:"DaZero",cat:"g-gestionali",url:G+"DaZero/",desc:"Crea la tua azienda da zero nella città di Vallerossa e falla crescere."},
- {id:"sipario",name:"Sipario",cat:"teatro",url:G+"SIpario-/",desc:"Il teatro in un'app: copione di regia, prova a voci e pianta del palco, divisa per ruoli."},
+ {id:"sipario",name:"Sipario",cat:"teatro",url:G+"SIpario/",desc:"Il teatro in un'app: copione di regia, prova a voci e pianta del palco, divisa per ruoli."},
  {id:"festalive",name:"FestaLive",cat:"musica",url:G+"FestaLive/",desc:"Console DJ a due piatti e karaoke per animare le feste."},
  {id:"discoremix",name:"Discoremix",cat:"musica",url:G+"discoremix/",desc:"Remix da discoteca nel browser e Suno Lab per i prompt."},
  {id:"studio",name:"GPverse Studio",cat:"video",url:G+"Studio/",desc:"Video per YouTube, Shorts e Reels da foto, video e musica, con sottotitoli automatici."},
@@ -505,7 +509,7 @@ function tips(){
   if (idle.length && !S.dismissed.includes("idle-"+idle.length)) out.push({id:"idle-"+idle.length, kind:"uso", apps:idle.slice(0,12).map(a=>a.id), title:`${idle.length} app che non apri da più di due mesi`, why:"Lo dice il Nexus contando le aperture fatte da questo dispositivo.", idea:"Se non ti servono più, nascondile: restano recuperabili dalla Home."});
  } else out.push({id:"_learn", kind:"uso", apps:[], title:"Sto imparando come usi le app", why:"Conto le aperture fatte dal Nexus su questo dispositivo. Dopo un mese ti segnalo le app che non usi.", idea:"", fixed:true});
  // ordine
- for (const c of S.cats){ const n=all().filter(a=>catOf(a)===c.id).length + kids(c.id).reduce((t,k)=>t+all().filter(a=>catOf(a)===k.id).length,0);
+ for (const c of S.cats.filter(c=>c.parent)){ const n=all().filter(a=>catOf(a)===c.id).length + kids(c.id).reduce((t,k)=>t+all().filter(a=>catOf(a)===k.id).length,0);
   if (n===1 && !S.dismissed.includes("lone-"+c.id)) out.push({id:"lone-"+c.id, kind:"struttura", apps:all().filter(a=>catOf(a)===c.id).map(a=>a.id), title:`«${c.name}» contiene una sola app`, why:"Una categoria con un'app sola allunga il menù senza aiutare a trovare le cose.", idea:"Spostala in una categoria vicina ed elimina questa."}); }
  return [...out, ...local.get("aiTips",[]).filter(t=>!S.dismissed.includes(t.id))];
 }

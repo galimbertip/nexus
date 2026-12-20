@@ -2,6 +2,10 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.2.1.1 — 20/12/2026
+- Corretto il collegamento a Sipario: ora apre galimbertip.github.io/SIpario/
+- Il consiglio «una sola app» ora riguarda solo le sottocategorie
+
 ## V.2.1.0 — 20/12/2026
 - Nuova app Sipario nel Teatro: copione di regia, prova a voci e pianta del palco in un'app sola, divisa per ruoli
 - Sipario prende il posto di AiutoRegistApp, Palcoscenico e Stage Planner, che escono dal Nexus
