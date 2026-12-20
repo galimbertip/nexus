@@ -2,9 +2,9 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.2.1.1
+   Un'app GPverse · firmata GPverse · V.2.2.0
    (c) GPverse. Tutti i diritti riservati.
-   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFRcQg==
+   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFdcQw==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
   ============================================================
 -->
@@ -15,7 +15,7 @@
 <title>GPverse Nexus</title>
 <meta name="claude:search" content="GPverse Nexus è il raccoglitore di tutte le app e i giochi GPverse: a sinistra l'albero di categorie, sottocategorie e app, a destra l'app aperta dentro la finestra. Sul telefono il menù si apre con l'hamburger. Ha una sezione Consigli che segnala doppioni, app complementari e app poco usate. Look scuro professionale, simile a un launcher o a un IDE con barra laterale.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.2.1.1">
+<meta name="generator" content="GPverse Nexus V.2.2.0">
 <meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -110,7 +110,28 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 <style>
 main{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 .bar{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);background:var(--side);flex:none}
-.bar .burger{display:none;width:40px;padding:0;border:0;background:none}
+.bar .burger{display:grid;place-items:center;width:36px;padding:0;border:0;background:none;color:var(--mut);border-radius:8px}
+.bar .burger:hover{background:var(--hover);color:var(--ink)}
+.led{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.row .led{margin-left:2px}
+.ic.upd{box-shadow:0 0 0 2px var(--pink),0 0 10px rgba(255,62,165,.6)}
+.card .upd-t{display:block;color:var(--pink);font-size:12px;font-weight:600}
+@media (min-width:861px){
+ body.rail .shell{grid-template-columns:64px minmax(0,1fr)}
+ body.rail .brand>div,body.rail .ver,body.rail .find,body.rail .sep,body.rail .gh,body.rail .nm,body.rail .more,body.rail .row .led,body.rail .tab i,body.rail .foot{display:none}
+ body.rail .brand{justify-content:center;padding:14px 0 10px}
+ body.rail .nav{padding:4px 6px 12px;scrollbar-width:none}
+ body.rail .tab{justify-content:center;padding:0;font-size:0;gap:0}
+ body.rail .d1{margin:0;border:0;padding:0}
+ body.rail .row{justify-content:center;padding:4px 0}
+ body.rail .ic{width:34px;height:34px;border-radius:9px}
+ body.rail .closed>ul{display:block}
+}
+body.focus .shell{grid-template-columns:minmax(0,1fr)}
+body.focus aside,body.focus .bar{display:none}
+.fsx{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:50;display:none;width:40px;height:40px;padding:0;place-items:center;background:rgba(11,13,18,.7);border-color:rgba(255,255,255,.15);color:#fff;opacity:.35;transition:opacity .2s}
+.fsx:hover,.fsx:focus-visible{opacity:1}
+body.focus .fsx{display:grid}
 .bar .ic{width:26px;height:26px}
 .bar .t{display:flex;flex-direction:column;line-height:1.2}
 .bar .t b{font-weight:600}.bar .t small{color:var(--dim);font-size:12px}
@@ -145,12 +166,13 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 </style>
 <main>
  <div class="bar">
-  <button class="burger" id="burger" aria-label="Apri il menù"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="burger" id="burger" aria-label="Apri o raccogli il menù" title="Raccogli / apri il menù"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <span class="ic" id="barIc" hidden></span>
   <div class="t"><b id="barT">Home</b><small id="barS">GPverse Nexus</small></div>
   <div class="acts" id="acts" hidden>
    <button id="reload" aria-label="Ricarica l'app" title="Ricarica"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
    <a id="extA" href="#" target="_blank" rel="noopener" aria-label="Apri in una finestra a parte" title="Apri a parte"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+   <button id="fsBtn" aria-label="Schermo intero" title="Schermo intero"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
    <button id="closeApp" aria-label="Chiudi l'app" title="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
  </div>
@@ -195,6 +217,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 }
 </style>
 <div class="scrim" id="scrim"></div>
+<button class="fsx" id="fsx" aria-label="Esci dallo schermo intero" title="Esci dallo schermo intero (Esc)"><svg class="i" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 
 <style>
 .modal{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.72);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:12px}
@@ -276,9 +299,15 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 
 <script>
 {
-const VERSION = "2.1.1";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFRcQg==";
+const VERSION = "2.2.0";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFdcQw==";
 const CHANGELOG = [
+ {v:"2.2.0", d:"20/12/2026", items:[
+  "La barra di sinistra si raccoglie in una striscia di sole icone (tasto in alto a sinistra), e il Nexus se lo ricorda",
+  "Schermo intero per l'app aperta: tasto in alto a destra; Esc o il tasto in alto per tornare",
+  "Led rosa sulle app aggiornate dopo l'ultima volta che le hai aperte, con la data dell'aggiornamento",
+  "In Home la sezione «Aggiornate» con il tasto per segnarle tutte come viste"
+ ]},
  {v:"2.1.1", d:"20/12/2026", items:[
   "Corretto il collegamento a Sipario: ora apre galimbertip.github.io/SIpario/",
   "Il consiglio «una sola app» ora riguarda solo le sottocategorie: Teatro con il solo Sipario va bene così"
@@ -336,7 +365,7 @@ const G = "https://galimbertip.github.io/";
 const APPS = [
  {id:"microrush",name:"Micro Rush",cat:"g-azione",url:G+"Mocromachines-2026/",desc:"Corse di macchinine in miniatura sul tavolo di casa, come Micro Machines."},
  {id:"nailcap",name:"Nailcap",cat:"g-carte",url:G+"Lemmings2026/",desc:"Puzzle alla Lemmings: guida la folla di funghetti assegnando i ruoli."},
- {id:"sacroimperio",name:"Saint Seiya: Sacro Imperio",cat:"g-gdr",url:"https://nested-sees-examinations-academy.trycloudflare.com/avventura/",desc:"GDR punta e clicca nel Grande Tempio. Gira sul PC di casa: dev'essere acceso."},
+ {id:"sacroimperio",name:"Saint Seiya: Sacro Imperio",cat:"g-gdr",repo:"saint-seiya-gdr",url:"https://nested-sees-examinations-academy.trycloudflare.com/avventura/",desc:"GDR punta e clicca nel Grande Tempio. Gira sul PC di casa: dev'essere acceso."},
  {id:"dndalone",name:"D&D Alone",cat:"g-gdr",url:G+"D-Dalone/",desc:"Dungeons & Dragons in solitaria, con Claude come master. Serve la chiave API."},
  {id:"ombra",name:"Ombra & Corona",cat:"g-strategia",url:G+"Ombra-Corona-/",desc:"Strategia in tempo reale 3D in un mondo fantasy dal sapore tolkieniano."},
  {id:"marealto",name:"Mare Alto",cat:"g-survival",url:G+"MareAlto/",desc:"Survival in un'Italia sommersa, 400 anni nel futuro."},
@@ -446,7 +475,7 @@ function setSync(kind, t){ syncTxt = kind==="ok" ? "<b>●</b> Sincronizzato tra
 /* ---------- barra laterale ad albero ---------- */
 let collapsed = local.get("collapsed", []);
 function appRow(a){
- return `<li class="ai"><button class="row ${a.id===openId?"on":""}" data-app="${esc(a.id)}" title="${esc(a.desc||"")}"><span class="ic">${icon(a)}</span><span class="nm">${esc(a.name)}</span></button><button class="more" data-move="${esc(a.id)}" aria-label="Sposta o nascondi ${esc(a.name)}">⋯</button></li>`;
+ return `<li class="ai"><button class="row ${a.id===openId?"on":""}" data-app="${esc(a.id)}" title="${esc(a.name+(a.desc?" — "+a.desc:""))}"><span class="ic ${updated(a)?"upd":""}">${icon(a)}</span><span class="nm">${esc(a.name)}</span>${updated(a)?`<i class="led" title="Aggiornata il ${esc(fmt(updated(a)))}"></i>`:""}</button><button class="more" data-move="${esc(a.id)}" aria-label="Sposta o nascondi ${esc(a.name)}">⋯</button></li>`;
 }
 const chev = '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
 function group(c, list, depth, q){
@@ -467,7 +496,7 @@ function renderTree(){
 }
 
 /* ---------- vista Home ---------- */
-function card(a){ return `<button class="card" data-app="${esc(a.id)}"><span class="ic">${icon(a)}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc||"")}</small></span></button>`; }
+function card(a){ const u=updated(a); return `<button class="card" data-app="${esc(a.id)}"><span class="ic ${u?"upd":""}">${icon(a)}</span><span><b>${esc(a.name)}</b>${u?`<span class="upd-t">Aggiornata il ${esc(fmt(u))}</span>`:""}<small>${esc(a.desc||"")}</small></span></button>`; }
 function renderHome(){
  const uses = local.get("uses",{});
  const rec = local.get("recent",[]).map(byId).filter(a=>a&&!S.hidden.includes(a.id)).slice(0,6);
@@ -476,6 +505,8 @@ function renderHome(){
   <div class="stat"><div><b>${all().length}</b><span>app</span></div><div><b>${S.cats.length}</b><span>categorie e sottocategorie</span></div>
   <div><b>${Object.values(uses).reduce((t,u)=>t+(u.n||0),0)}</b><span>aperture da qui</span></div>
   <button class="card" data-view="tips" style="width:auto;min-width:200px"><span><b style="color:var(--pink)">${nTips} consigli</b><small>Doppioni, app complementari, cose da sistemare</small></span></button></div>`;
+ const upd = all().filter(a=>updated(a));
+ if (upd.length) h += `<h2>Aggiornate dall'ultima volta <i>${upd.length}</i> <button data-seenall style="margin-left:auto;min-height:28px;font-size:12px;text-transform:none;letter-spacing:0">Segna tutte come viste</button></h2><div class="cards">${upd.map(card).join("")}</div>`;
  if (rec.length) h += `<h2>Aperte di recente</h2><div class="cards">${rec.map(card).join("")}</div>`;
  for (const c of [...tops(), NONE]){
   const ids = [c.id, ...kids(c.id).map(k=>k.id)];
@@ -555,6 +586,7 @@ function openApp(id){
  const a = byId(id); if (!a) return;
  openId = id; document.body.classList.remove("navon");
  const u=local.get("uses",{}); u[id]={n:(u[id]?.n||0)+1,t:Date.now()}; local.set("uses",u);
+ markSeen(a);
  const r=local.get("recent",[]).filter(x=>x!==id); r.unshift(id); local.set("recent",r.slice(0,8));
  $("barIc").hidden=false; $("barIc").innerHTML=icon(a); $("barT").textContent=a.name; $("barS").textContent=pathOf(a);
  $("acts").hidden=false; $("extA").href=a.url;
@@ -597,15 +629,49 @@ document.addEventListener("click", e=>{
  const hd = t.closest("[data-hide]"); if (hd){ if(!guard())return; S.hidden=[...new Set([...S.hidden,hd.dataset.hide])]; if(openId===hd.dataset.hide) closeApp(); save(); return; }
  const uh = t.closest("[data-unhide]"); if (uh){ S.hidden=S.hidden.filter(x=>x!==uh.dataset.unhide); save(); return; }
  const ds = t.closest("[data-dismiss]"); if (ds){ if(!guard())return; S.dismissed=[...new Set([...S.dismissed,ds.dataset.dismiss])]; save(); return; }
+ if (t.closest("[data-seenall]")){ all().forEach(markSeen); render(); return; }
  if (t.closest("[data-undismiss]")){ S.dismissed=[]; save(); return; }
  if (t.id==="aiGo") return askClaude();
  if (t.id==="aiForget"){ local.set("aiKey",""); renderTips(); return; }
 });
 $("closeApp").onclick = closeApp;
 $("reload").onclick = ()=>{ if(openId){ loading.classList.add("on"); frame.src = byId(openId).url; } };
-$("burger").onclick = ()=>document.body.classList.toggle("navon");
+const wide = () => matchMedia("(min-width:861px)").matches;
+$("burger").onclick = ()=>{ if (wide()){ const on=!document.body.classList.contains("rail"); document.body.classList.toggle("rail",on); local.set("rail",on); } else document.body.classList.toggle("navon"); };
+if (local.get("rail",false)) document.body.classList.add("rail");
+function setFocus(on){
+ document.body.classList.toggle("focus", on);
+ if (on){ const el=document.documentElement; (el.requestFullscreen||el.webkitRequestFullscreen)?.call(el)?.catch?.(()=>{}); }
+ else if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+$("fsBtn").onclick = ()=>setFocus(true);
+$("fsx").onclick = ()=>setFocus(false);
+document.addEventListener("fullscreenchange", ()=>{ if (!document.fullscreenElement) document.body.classList.remove("focus"); });
+
+/* ---------- app aggiornate: una sola richiesta a GitHub per tutti i repo, al massimo ogni 30 minuti ---------- */
+let pushed = {};
+const repoOf = a => (a.repo || (String(a.url).startsWith(G) ? String(a.url).slice(G.length).split("/")[0] : "")).toLowerCase();
+const fmt = iso => { const d=new Date(iso); return d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}); };
+function updated(a){ const r=repoOf(a), p=r&&pushed[r]; if(!p) return null; const seen=local.get("seenPush",{})[a.id]; return seen && p>seen ? p : null; }
+function markSeen(a){ const r=repoOf(a); if(!r||!pushed[r]) return; const b=local.get("seenPush",{}); b[a.id]=pushed[r]; local.set("seenPush",b); }
+async function checkUpdates(){
+ const c = local.get("pushCache", null);
+ if (c && Date.now()-c.t < 30*60e3) pushed = c.d;
+ else { try{
+  const r = await fetch("https://api.github.com/users/galimbertip/repos?per_page=100&sort=pushed",{headers:{accept:"application/vnd.github+json"}});
+  if (!r.ok) return; const j = await r.json(); pushed = {};
+  for (const x of j) if (x && typeof x.name==="string" && typeof x.pushed_at==="string") pushed[x.name.toLowerCase()] = x.pushed_at;
+  local.set("pushCache",{t:Date.now(),d:pushed});
+ }catch(e){ return; } }
+ const b = local.get("seenPush",{}); let ch=false;
+ for (const a of every()){ const r=repoOf(a); if (r && pushed[r] && !b[a.id]){ b[a.id]=pushed[r]; ch=true; } } // la prima volta: tutto già visto
+ if (ch) local.set("seenPush",b);
+ render();
+}
+setInterval(checkUpdates, 30*60e3);
 $("scrim").onclick = ()=>document.body.classList.remove("navon");
 addEventListener("keydown", e=>{
+ if (e.key==="Escape" && document.body.classList.contains("focus")) setFocus(false);
  if (e.key==="Escape"){ document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open")); document.body.classList.remove("navon"); }
  if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); document.body.classList.add("navon"); $("q").focus(); }
 });
@@ -693,6 +759,7 @@ try{ const k="GPverse", b=atob(SIG); let s=""; for(let i=0;i<b.length;i++) s+=St
 /* ---------- avvio ---------- */
 S = clean(local.get("state", S));
 render();
+checkUpdates();
 const h0 = decodeURIComponent(location.hash.slice(1)); if (h0 && byId(h0)) openApp(h0);
 const timer = setTimeout(()=>{ if(!synced){ ready=true; setSync("off","Le modifiche restano su questo dispositivo. Per portarle su un altro usa «Esporta»."); } }, 10000);
 (async()=>{

@@ -2,6 +2,12 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.2.2.0 — 20/12/2026
+- La barra di sinistra si raccoglie in una striscia di sole icone (tasto in alto a sinistra), e il Nexus se lo ricorda
+- Schermo intero per l'app aperta: tasto in alto a destra; Esc o il tasto in alto per tornare
+- Led rosa sulle app aggiornate dopo l'ultima volta che le hai aperte, con la data dell'aggiornamento
+- In Home la sezione «Aggiornate» con il tasto per segnarle tutte come viste
+
 ## V.2.1.1 — 20/12/2026
 - Corretto il collegamento a Sipario: ora apre galimbertip.github.io/SIpario/
 - Il consiglio «una sola app» ora riguarda solo le sottocategorie
