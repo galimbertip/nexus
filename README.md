@@ -2,11 +2,14 @@
 
 Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e telefono, da cui si aprono tutte le altre, divise in categorie.
 
-**Versione attuale:** V.1.3.0 · App online: https://galimbertip.github.io/nexus/
+**Versione attuale:** V.2.0.0 · App online: https://galimbertip.github.io/nexus/
 
 > GPverse — Nexus — firmata GPverse
 
 ## Cosa fa
+
+- **Vista divisa**: a sinistra l'albero categorie › sottocategorie › app, a destra l'app aperta dentro il Nexus (su telefono: menù hamburger e app a tutto schermo)
+- **Consigli**: il "cervello" del Nexus segnala doppioni, app incluse in altre, app complementari, app poco usate e categorie da riordinare. La conoscenza sta in `TAGS` (cosa fa ogni app) e `KB` (legami noti) in `index.html`; con una chiave API Anthropic si può chiedere a Claude un'analisi in più
 
 - Mostra tutte le app GPverse divise per categoria (Giochi, Teatro, Musica e feste, Video e creatività, Strumenti, Casa e benessere, Altro)
 - Ricerca per nome e descrizione

@@ -2,9 +2,9 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.1.3.0
+   Un'app GPverse · firmata GPverse · V.2.0.0
    (c) GPverse. Tutti i diritti riservati.
-   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2lhWFZcQw==
+   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFVcQw==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
   ============================================================
 -->
@@ -13,190 +13,282 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GPverse Nexus</title>
-<meta name="claude:search" content="GPverse Nexus è un raccoglitore di app: una sola schermata da cui aprire tutte le app e i giochi GPverse, divisi in categorie. Si cercano le app, si aprono con un tocco, si spostano da una categoria all'altra e se ne aggiungono di nuove. Look scuro al neon ciano, rosa e giallo, con icone a mattonella come la schermata Home di un telefono o un launcher.">
+<meta name="claude:search" content="GPverse Nexus è il raccoglitore di tutte le app e i giochi GPverse: a sinistra l'albero di categorie, sottocategorie e app, a destra l'app aperta dentro la finestra. Sul telefono il menù si apre con l'hamburger. Ha una sezione Consigli che segnala doppioni, app complementari e app poco usate. Look scuro professionale, simile a un launcher o a un IDE con barra laterale.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.1.3.0">
-<meta name="theme-color" content="#07060f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060f'/%3E%3Cpath d='M32 7 54 19.5v25L32 57 10 44.5v-25Z' fill='none' stroke='%23ff3ea5' stroke-width='4'/%3E%3Cpath d='M32 15 47 23.5v17L32 49 17 40.5v-17Z' fill='%2322e4ff' opacity='.18'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='%2322e4ff'%3EGP%3C/text%3E%3Ccircle cx='54' cy='19.5' r='4' fill='%23ffd23f'/%3E%3C/svg%3E">
+<meta name="generator" content="GPverse Nexus V.2.0.0">
+<meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* GPverse Nexus: launcher leggero. Niente librerie, niente app caricate dentro: solo link. */
-:root{color-scheme:dark;--bg:#07060f;--bg2:#100d22;--card:#151130;--line:#2a2350;--ink:#ece9ff;--mut:#a39cc9;--pink:#ff3ea5;--cyan:#22e4ff;--yel:#ffd23f;--grn:#3dff8a}
+/* GPverse Nexus 2 — vista divisa: barra laterale ad albero + finestra dell'app. Niente librerie. */
+:root{color-scheme:dark;--bg:#0b0d12;--side:#0f1218;--panel:#141821;--hover:#1a1f2b;--line:#222836;--ink:#e8ebf2;--mut:#8b93a7;--dim:#5d667b;--acc:#22d3ee;--pink:#ff3ea5;--yel:#fbbf24;--grn:#34d399;--red:#f87171}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Rajdhani,system-ui,"Segoe UI",sans-serif;overflow-x:clip;
- padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
- background-image:radial-gradient(900px 380px at 50% -160px,#341260 0%,transparent 70%)}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--bg2);border-radius:12px;min-height:44px;padding:0 14px;font-weight:600}
-button:hover{border-color:#4a3f85}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-h1,h2,h3{margin:0;line-height:1.05}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:36px;padding:0 12px;font-weight:500}
+button:hover{background:var(--hover)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:600}
+[hidden]{display:none!important}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:rgba(7,6,15,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 8px rgba(255,62,165,.6))}
-.brand h1{font-size:clamp(26px,4.4vw,34px);font-weight:700;letter-spacing:.5px}
-.brand h1 span{color:var(--pink)}.brand h1 b{color:var(--cyan);font-weight:700}
-.brand small{display:block;color:var(--mut);font-size:14px}
-.ver{color:var(--yel);border-color:var(--yel);background:transparent;font-weight:700}
-.add{background:var(--cyan);color:#07060f;border-color:var(--cyan)}
-.inst{display:none}
-.bar{display:flex;gap:8px;padding:0 0 12px;align-items:center}
-.bar input{flex:1;min-height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border-radius:999px;color:var(--mut);min-height:38px}
-.chip.on{background:var(--cyan);border-color:var(--cyan);color:#07060f}
-.chip i{font-style:normal;opacity:.65;margin-left:5px}
-</style>
-<header>
- <div class="wrap">
-  <div class="top">
-   <div class="brand">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#100d22"/><path d="M32 7 54 19.5v25L32 57 10 44.5v-25Z" fill="none" stroke="#ff3ea5" stroke-width="3.5"/><path d="M32 15 47 23.5v17L32 49 17 40.5v-17Z" fill="#22e4ff" opacity=".16"/><text x="32" y="40" text-anchor="middle" font-family="Rajdhani,Arial" font-weight="700" font-size="21" fill="#22e4ff">GP</text><circle cx="54" cy="19.5" r="4" fill="#ffd23f"/><circle cx="10" cy="44.5" r="3" fill="#3dff8a"/></svg>
-    <div><h1><span>GP</span>verse <b>Nexus</b></h1><small>Tutte le tue app GPverse, in un posto solo</small></div>
-   </div>
-   <button class="inst" id="inst">Installa come app</button>
-   <button id="catsBtn">Categorie</button>
-   <button id="xBtn">Esporta / Importa</button>
-   <button class="add" id="addBtn">+ Aggiungi app</button>
-   <button class="ver" id="verBtn" aria-label="Novità e cronologia versioni"></button>
-  </div>
-  <div class="bar"><input id="q" type="search" placeholder="Cerca un'app…" aria-label="Cerca un'app" autocomplete="off"></div>
-  <nav class="chips" id="chips" aria-label="Categorie"></nav>
- </div>
-</header>
-
-<style>
-main{padding:18px 0 10px}
-.recent{margin-bottom:22px}
-.recent h2,.sec h2{font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.sec h2 i{font-style:normal;font-size:15px;color:var(--mut);font-weight:600}
-.sec{margin-bottom:28px}
-.rrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.rrow::-webkit-scrollbar{display:none}
-.rrow a{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
-.app{position:relative;display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--card),#0e0b22);transition:border-color .15s,transform .15s}
-.app:hover{border-color:var(--c);transform:translateY(-2px)}
-.ic{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 6px 18px -8px var(--c),0 0 0 1px rgba(255,255,255,.08)}
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);height:100vh;height:100dvh}
+aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left)}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{font-size:16px;font-weight:700;letter-spacing:.2px}.brand b span{color:var(--pink)}
+.brand small{display:block;color:var(--dim);font-size:12px}
+.ver{margin-left:auto;min-height:26px;padding:0 8px;font-size:12px;color:var(--yel);border-color:#3a3220;background:transparent}
+.find{margin:0 12px 8px;position:relative}
+.find input{width:100%;height:36px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 10px 0 32px;font-size:14px}
+.find svg{position:absolute;left:10px;top:9px;color:var(--dim)}
+.nav{flex:1;min-height:0;overflow:auto;padding:4px 8px 12px;scrollbar-width:thin}
+.nav ul{list-style:none;margin:0;padding:0}
+.tab{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;min-height:36px;padding:0 10px;border-radius:8px;color:var(--mut);font-weight:500;text-align:left}
+.tab:hover{background:var(--hover);color:var(--ink)}
+.tab.on{background:var(--hover);color:var(--ink)}
+.tab i{margin-left:auto;font-style:normal;font-size:12px;background:var(--pink);color:#fff;border-radius:999px;padding:0 7px;line-height:18px}
+.sep{height:1px;background:var(--line);margin:8px 6px}
+.gh{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;min-height:30px;padding:0 8px;color:var(--dim);font-size:12px;font-weight:600;letter-spacing:.3px;text-align:left;border-radius:6px}
+.gh:hover{color:var(--ink);background:none}
+.gh svg{width:14px;height:14px;transition:transform .15s}
+.closed>.gh svg{transform:rotate(-90deg)}
+.closed>ul{display:none}
+.gh em{margin-left:auto;font-style:normal;font-weight:500}
+.d0>.gh{margin-top:6px;text-transform:uppercase}
+.d1{margin-left:12px;border-left:1px solid var(--line);padding-left:4px}
+.d1>.gh{text-transform:none;font-size:13px;color:var(--mut)}
+.ai{position:relative}
+.row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;min-height:38px;padding:3px 34px 3px 8px;border-radius:8px;text-align:left;font-weight:500;color:var(--ink)}
+.row:hover{background:var(--hover)}
+.row.on{background:#162a33;color:#fff;box-shadow:inset 2px 0 0 var(--acc)}
+.row span.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{position:absolute;right:4px;top:5px;width:28px;min-height:28px;padding:0;border:0;background:none;color:var(--dim);opacity:0;border-radius:6px}
+.ai:hover .more,.more:focus-visible,.row.on+.more{opacity:1}
+.more:hover{color:var(--ink);background:var(--line)}
+@media (hover:none){.more{opacity:1}}
+.ic{flex:none;width:28px;height:28px;border-radius:7px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 .ic img{width:100%;height:100%;display:block;object-fit:cover}
-.ic.s{width:40px;height:40px;border-radius:11px}
-.app .t{flex:1}
-.app h3{font-size:21px;font-weight:700}
-.app p{margin:2px 0 0;color:var(--mut);font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.app a.go{position:absolute;inset:0;border-radius:18px;z-index:1}
-.app .more{position:relative;z-index:2;width:44px;padding:0;flex:none;border-color:transparent;background:transparent;font-size:22px;color:var(--mut)}
-.app .more:hover{color:var(--ink);border-color:var(--line)}
-.empty{color:var(--mut);padding:30px 0;text-align:center}
-.sync{font-size:14px;color:var(--mut);margin:0 0 14px}
-.sync b{color:var(--grn)}.sync b.off{color:var(--yel)}
-footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-footer b{color:var(--ink)}
-.seal{color:var(--grn)}
+.foot{border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.foot button{font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.foot .add{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:#05202a;font-weight:600}
+.foot .add:hover{filter:brightness(1.08)}
 </style>
-<main class="wrap">
- <p class="sync" id="sync">Caricamento delle tue categorie…</p>
- <section class="recent" id="recent" hidden><h2>Aperte di recente</h2><div class="rrow" id="rrow"></div></section>
- <div id="list"></div>
-</main>
-<div class="wrap"><footer>
- <span><b>GPverse Nexus</b> · un'app GPverse · <span class="seal" id="seal"></span></span>
- <span>Installala: su PC con «Installa», su Android dal menu ⋮ → Installa app, su iPhone con Condividi → Aggiungi alla schermata Home.</span>
-</footer></div>
+<div class="shell" id="shell">
+<aside id="side" aria-label="App GPverse">
+ <div class="brand">
+  <img src="icons/icon.svg" alt="">
+  <div><b><span>GP</span>verse Nexus</b><small>Tutte le app, un posto solo</small></div>
+  <button class="ver" id="verBtn" aria-label="Novità e cronologia versioni"></button>
+ </div>
+ <div class="find"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Cerca un'app   Ctrl+K" aria-label="Cerca un'app" autocomplete="off"></div>
+ <nav class="nav" id="nav">
+  <button class="tab" data-view="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+  <button class="tab" data-view="tips"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Consigli<i id="tipN" hidden></i></button>
+  <div class="sep"></div>
+  <ul id="tree"></ul>
+ </nav>
+ <div class="foot">
+  <button class="add" id="addBtn">+ Aggiungi app</button>
+  <button id="catsBtn">Categorie</button>
+  <button id="xBtn">Esporta</button>
+  <button id="inst" style="grid-column:1/-1" hidden>Installa</button>
+ </div>
+</aside>
 
 <style>
-.modal{position:fixed;inset:0;z-index:60;background:rgba(4,3,10,.8);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+main{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);background:var(--side);flex:none}
+.bar .burger{display:none;width:40px;padding:0;border:0;background:none}
+.bar .ic{width:26px;height:26px}
+.bar .t{display:flex;flex-direction:column;line-height:1.2}
+.bar .t b{font-weight:600}.bar .t small{color:var(--dim);font-size:12px}
+.bar .acts{margin-left:auto;display:flex;gap:4px}
+.bar .acts button,.bar .acts a{width:36px;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:8px;min-height:36px}
+.bar .acts button:hover,.bar .acts a:hover{background:var(--hover);color:var(--ink)}
+.stage{flex:1;position:relative;overflow:auto}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:none}
+.loading{position:absolute;inset:0;display:none;place-items:center;color:var(--mut);background:var(--bg)}
+.loading.on{display:grid}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.page{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+.page h1{font-size:28px;letter-spacing:-.3px}
+.lead{color:var(--mut);margin:6px 0 22px}
+.page h2{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin:26px 0 10px;display:flex;gap:8px;align-items:baseline}
+.page h2 i{font-style:normal;color:var(--dim);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;min-height:72px;font-weight:400;width:100%}
+.card:hover{border-color:#334056;background:var(--hover)}
+.card .ic{width:48px;height:48px;border-radius:12px}
+.card b{display:block;font-weight:600}
+.card small{color:var(--mut);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stat{display:flex;gap:10px;flex-wrap:wrap}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel);min-width:130px}
+.stat b{display:block;font-size:24px;font-weight:700}.stat span{color:var(--mut);font-size:13px}
+.sync{font-size:13px;color:var(--dim);margin-top:30px}
+.sync b{color:var(--grn)}.sync b.off{color:var(--yel)}
+.seal{color:var(--grn)}
+.ext{border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--mut);margin-top:20px}
+.ext a{display:inline-block;margin-top:12px;background:var(--acc);color:#05202a;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px}
+</style>
+<main>
+ <div class="bar">
+  <button class="burger" id="burger" aria-label="Apri il menù"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <span class="ic" id="barIc" hidden></span>
+  <div class="t"><b id="barT">Home</b><small id="barS">GPverse Nexus</small></div>
+  <div class="acts" id="acts" hidden>
+   <button id="reload" aria-label="Ricarica l'app" title="Ricarica"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+   <a id="extA" href="#" target="_blank" rel="noopener" aria-label="Apri in una finestra a parte" title="Apri a parte"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+   <button id="closeApp" aria-label="Chiudi l'app" title="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+ </div>
+ <div class="stage" id="stage">
+  <div id="view"></div>
+  <iframe id="frame" title="App" allow="autoplay; camera; microphone; clipboard-read; clipboard-write; fullscreen; display-capture; geolocation; screen-wake-lock; web-share" allowfullscreen></iframe>
+  <div class="loading" id="loading"><div><div class="spin"></div>Apro l'app…</div></div>
+ </div>
+</main>
+</div>
+
+<style>
+.tip{border:1px solid var(--line);border-left:3px solid var(--k,var(--acc));border-radius:12px;background:var(--panel);padding:14px 16px;margin-bottom:10px}
+.tip h3{font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tip .k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--k,var(--acc));border:1px solid currentColor;border-radius:999px;padding:1px 8px}
+.tip p{margin:6px 0 0;color:var(--mut)}
+.tip .apps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tip .apps button{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 4px;font-size:13px}
+.tip .apps .ic{width:22px;height:22px;border-radius:6px}
+.tip .do{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tip .do button{font-size:13px;min-height:32px}
+.tip .do .pri{background:var(--acc);border-color:var(--acc);color:#05202a}
+.aibox{border:1px solid #2b3a50;background:linear-gradient(180deg,#121b28,#0f141d);border-radius:12px;padding:16px;margin:4px 0 22px}
+.aibox p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.aibox .r{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.aibox input{flex:1;min-width:200px;height:36px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}
+.aibox .pri{background:var(--acc);border-color:var(--acc);color:#05202a;font-weight:600}
+.hid{color:var(--mut);font-size:14px}
+.hid button{font-size:13px;min-height:30px;margin:4px 4px 0 0}
+</style>
+
+<style>
+@media (max-width:860px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:40;transform:translateX(-102%);transition:transform .2s;box-shadow:20px 0 40px rgba(0,0,0,.5)}
+ body.navon aside{transform:none}
+ .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:none}
+ body.navon .scrim{display:block}
+ .bar .burger{display:grid;place-items:center}
+ .page{padding:20px 16px 48px}
+ .more{opacity:1}
+}
+</style>
+<div class="scrim" id="scrim"></div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.72);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:12px}
 .modal.open{display:flex}
 @media(min-width:700px){.modal{align-items:center}}
-.sheet{width:100%;max-width:540px;max-height:88vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px}
-.sheet h2{font-size:24px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.sheet h2 button{width:44px;padding:0}
-.sheet label{display:block;font-weight:700;margin:12px 0 4px}
-.sheet input,.sheet select{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px}
-.hint{color:var(--mut);font-size:14px;margin:4px 0 0}
-.row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.pri{background:var(--cyan);color:#07060f;border-color:var(--cyan)}
-.danger{color:#ff7a8a}
-.opts{display:grid;gap:8px}
+.sheet{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--side);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sheet h2{font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sheet h2 button{width:36px;padding:0}
+.sheet label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.sheet input,.sheet select,.sheet textarea{width:100%;min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}
+.sheet textarea{padding:10px;font:13px/1.4 ui-monospace,monospace}
+.hint{color:var(--mut);font-size:13px;margin:4px 0 0}
+.rowb{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.pri{background:var(--acc);border-color:var(--acc);color:#05202a;font-weight:600}
+.danger{color:var(--red)}
+.opts{display:grid;gap:6px}
 .opts button{text-align:left;display:flex;justify-content:space-between;align-items:center}
-.opts button.on{border-color:var(--cyan);color:var(--cyan)}
+.opts button.sub{margin-left:18px}
+.opts button.on{border-color:var(--acc);color:var(--acc)}
 .catrow{display:flex;gap:6px;align-items:center;margin-bottom:8px}
-.catrow input{flex:1}
-.catrow button{width:44px;padding:0;flex:none}
+.catrow input{flex:1}.catrow select{width:150px;flex:none}
+.catrow button{width:40px;padding:0;flex:none;min-height:40px}
+.catrow.sub{padding-left:16px}
 .rel{border-left:2px solid var(--line);padding:2px 0 14px 14px;position:relative}
-.rel::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.rel h3{font-size:19px}.rel h3 span{color:var(--mut);font-weight:500;font-size:15px;margin-left:6px}
-.rel ul{margin:6px 0 0 18px;padding:0;color:var(--mut);font-size:16px}
-.new{background:var(--yel);color:#07060f;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:700;margin-left:8px}
-.msg{color:var(--yel);font-size:15px;min-height:1.2em;margin:8px 0 0}
+.rel::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.rel h3{font-size:16px}.rel h3 span{color:var(--mut);font-weight:400;font-size:13px;margin-left:6px}
+.rel ul{margin:6px 0 0 18px;padding:0;color:var(--mut);font-size:14px}
+.new{background:var(--yel);color:#1a1300;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;margin-left:8px}
+.msg{color:var(--yel);font-size:14px;min-height:1.2em;margin:8px 0 0}
 </style>
 
 <div class="modal" id="mVer" role="dialog" aria-modal="true" aria-labelledby="tVer"><div class="sheet">
  <h2 id="tVer">Novità <button data-close aria-label="Chiudi">✕</button></h2>
  <div id="log"></div>
  <p class="hint">Schema V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.</p>
+ <p class="hint">GPverse Nexus · un'app GPverse · <span class="seal" id="seal"></span></p>
 </div></div>
 
 <div class="modal" id="mAdd" role="dialog" aria-modal="true" aria-labelledby="tAdd"><div class="sheet">
  <h2 id="tAdd">Aggiungi un'app <button data-close aria-label="Chiudi">✕</button></h2>
  <form id="fAdd">
   <label for="aName">Nome</label><input id="aName" required maxlength="40" placeholder="Es. Nuova app GPverse">
-  <label for="aUrl">Link dell'app</label><input id="aUrl" required type="url" placeholder="https://claude.ai/artifact/…">
-  <label for="aDesc">Descrizione breve</label><input id="aDesc" maxlength="120" placeholder="A cosa serve, in una riga">
+  <label for="aUrl">Link dell'app</label><input id="aUrl" required type="url" placeholder="https://galimbertip.github.io/…/">
+  <label for="aDesc">Descrizione breve</label><input id="aDesc" maxlength="140" placeholder="A cosa serve, in una riga">
   <label for="aIcon">Link dell'icona dell'app (facoltativo)</label><input id="aIcon" type="url" placeholder="https://galimbertip.github.io/…/icons/icon-192.png">
   <p class="hint">È l'icona che l'app ha già (di solito icons/icon-192.png). Se la lasci vuota uso il logo GPverse.</p>
   <label for="aCat">In quale categoria la metto?</label><select id="aCat"></select>
   <div id="aNewWrap" hidden><label for="aNew">Nome della nuova categoria</label><input id="aNew" maxlength="30"></div>
   <p class="msg" id="aMsg"></p>
-  <div class="row"><button type="button" data-close>Annulla</button><button class="pri" type="submit">Aggiungi</button></div>
+  <div class="rowb"><button type="button" data-close>Annulla</button><button class="pri" type="submit">Aggiungi</button></div>
  </form>
 </div></div>
 
 <div class="modal" id="mMove" role="dialog" aria-modal="true" aria-labelledby="tMove"><div class="sheet">
  <h2 id="tMove">Sposta <button data-close aria-label="Chiudi">✕</button></h2>
- <p class="hint">Scegli la categoria in cui spostare l'app.</p>
+ <p class="hint">Scegli la categoria o la sottocategoria.</p>
  <div class="opts" id="mvOpts" style="margin-top:12px"></div>
  <label for="mvNew">Oppure in una nuova categoria</label>
  <div class="catrow"><input id="mvNew" maxlength="30" placeholder="Nome della nuova categoria"><button class="pri" id="mvNewBtn" aria-label="Crea e sposta">→</button></div>
- <div class="row" id="mvExtra"></div>
-</div></div>
-
-<div class="modal" id="mX" role="dialog" aria-modal="true" aria-labelledby="tX"><div class="sheet">
- <h2 id="tX">Esporta / Importa <button data-close aria-label="Chiudi">✕</button></h2>
- <p class="hint">Per avere le stesse categorie e app aggiunte su un altro dispositivo: copia il codice qui, poi incollalo nel Nexus dell'altro dispositivo e premi Importa.</p>
- <label for="xCode">Codice delle tue impostazioni</label>
- <textarea id="xCode" rows="5" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.4 monospace;color:var(--ink)"></textarea>
- <p class="msg" id="xMsg"></p>
- <div class="row"><button id="xCopy">Copia</button><button class="pri" id="xImp">Importa</button></div>
+ <div class="rowb" id="mvExtra"></div>
 </div></div>
 
 <div class="modal" id="mCats" role="dialog" aria-modal="true" aria-labelledby="tCats"><div class="sheet">
  <h2 id="tCats">Categorie <button data-close aria-label="Chiudi">✕</button></h2>
- <p class="hint">Rinomina, riordina o elimina. Le app di una categoria eliminata finiscono in «Senza categoria».</p>
+ <p class="hint">Rinomina, riordina, metti una categoria dentro un'altra per farne una sottocategoria, oppure eliminala: le sue app vanno in «Senza categoria».</p>
  <div id="catList" style="margin-top:12px"></div>
  <div class="catrow"><input id="cNew" maxlength="30" placeholder="Nuova categoria"><button class="pri" id="cNewBtn" aria-label="Aggiungi categoria">+</button></div>
- <div class="row"><button class="pri" data-close>Fatto</button></div>
+ <div class="rowb"><button class="pri" data-close>Fatto</button></div>
+</div></div>
+
+<div class="modal" id="mX" role="dialog" aria-modal="true" aria-labelledby="tX"><div class="sheet">
+ <h2 id="tX">Esporta / Importa <button data-close aria-label="Chiudi">✕</button></h2>
+ <p class="hint">Per avere le stesse categorie e app su un altro dispositivo: copia il codice, incollalo nel Nexus dell'altro dispositivo e premi Importa.</p>
+ <label for="xCode">Codice delle tue impostazioni</label>
+ <textarea id="xCode" rows="5"></textarea>
+ <p class="msg" id="xMsg"></p>
+ <div class="rowb"><button id="xCopy">Copia</button><button class="pri" id="xImp">Importa</button></div>
 </div></div>
 
 <script>
 {
-const VERSION = "1.3.0";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2lhWFZcQw==";
+const VERSION = "2.0.0";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFVcQw==";
 const CHANGELOG = [
+ {v:"2.0.0", d:"20/12/2026", items:[
+  "Nuova veste grafica, più pulita e professionale",
+  "Vista divisa: a sinistra l'albero di categorie, sottocategorie e app; a destra l'app aperta dentro il Nexus",
+  "Sul telefono il menù si apre con l'hamburger e l'app occupa tutto lo schermo",
+  "Sottocategorie: i Giochi sono divisi in Azione e corse, Strategia, GDR e avventura, Survival, Carte e puzzle, Gestionali e sport",
+  "Nuova sezione Consigli: doppioni, app incluse in altre, app complementari, app poco usate e categorie da riordinare",
+  "«Chiedi a Claude» per un'analisi più profonda del catalogo, con la tua chiave API",
+  "Puoi nascondere un'app senza perderla: torna visibile dalla Home",
+  "Ricerca veloce con Ctrl+K; ogni app ha un suo indirizzo (#nome) da salvare nei preferiti"
+ ]},
  {v:"1.3.0", d:"20/12/2026", items:[
   "Il Nexus prende il posto di Arcade: tutti i giochi sono ora direttamente nei Giochi",
   "Aggiunti Micro Rush, Nailcap, Saint Seiya: Sacro Imperio, D&D Alone, Ombra & Corona, Mare Alto, RIFTFALL, Masters of Eternia TCG e Gorilla 2026",
@@ -229,255 +321,403 @@ const CHANGELOG = [
  ]}
 ];
 
-/* ---------- catalogo di partenza ---------- */
-/* ---------- icone: quelle originali di ogni app (icons/apps/), il logo GPverse per chi non ne ha ---------- */
+/* ---------- catalogo ---------- */
 const HAS_ICON = ["aiutoregista","benzina","cucina","dazero","engine","eternia","festalive","fitmind","galleggi","gorilla","nailcap","notes","novanta","ombra","onair","palcoscenico","riftfall","salvadanaio"];
 const DEF_ICON = "icons/apps/gpverse.webp";
-const iconSrc = a => a.icon ? a.icon : HAS_ICON.includes(a.id) ? `icons/apps/${a.id}.webp` : DEF_ICON;
-const icon = a => `<img src="${esc(iconSrc(a))}" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${DEF_ICON}'">`;
 const G = "https://galimbertip.github.io/";
 const APPS = [
- {id:"microrush",name:"Micro Rush",c:"#ff7a3d",cat:"giochi",url:G+"Mocromachines-2026/",desc:"Corse di macchinine in miniatura sul tavolo di casa, come Micro Machines."},
- {id:"nailcap",name:"Nailcap",c:"#3dff8a",cat:"giochi",url:G+"Lemmings2026/",desc:"Puzzle alla Lemmings: guida la folla di funghetti assegnando i ruoli."},
- {id:"sacroimperio",name:"Saint Seiya: Sacro Imperio",c:"#ffd23f",cat:"giochi",url:"https://nested-sees-examinations-academy.trycloudflare.com/avventura/",desc:"GDR punta e clicca nel Grande Tempio. Gira sul PC di casa: dev'essere acceso."},
- {id:"dndalone",name:"D&D Alone",c:"#ff5a6e",cat:"giochi",url:G+"D-Dalone/",desc:"Dungeons & Dragons in solitaria, con Claude come master. Serve la chiave API."},
- {id:"ombra",name:"Ombra & Corona",c:"#e0a83a",cat:"giochi",url:G+"Ombra-Corona-/",desc:"Strategia in tempo reale 3D in un mondo fantasy dal sapore tolkieniano."},
- {id:"marealto",name:"Mare Alto",c:"#22b8ff",cat:"giochi",url:G+"MareAlto/",desc:"Survival in un'Italia sommersa, 400 anni nel futuro."},
- {id:"riftfall",name:"RIFTFALL",c:"#5aa0ff",cat:"giochi",url:G+"riftfall/",desc:"Robot giganti contro kaiju: accademia, rapporti e combattimenti in cabina."},
- {id:"eternia",name:"Masters of Eternia TCG",c:"#b06aff",cat:"giochi",url:G+"master-of-eternia/",desc:"Duello di carte alla Magic a tema He-Man contro la CPU."},
- {id:"gorilla",name:"Gorilla 2026",c:"#22e4ff",cat:"giochi",url:G+"Gorilla2026/",desc:"Duello di banane tra i grattacieli con lo spirito di Worms."},
- {id:"novanta",name:"Novanta",ab:"90",c:"#7c4dff",cat:"giochi",url:G+"GPcalcio/",desc:"Una vita intera nel calcio, dai Piccoli Amici alla Serie A."},
- {id:"dazero",name:"DaZero",ab:"DZ",c:"#3dff8a",cat:"giochi",url:G+"DaZero/",desc:"Crea la tua azienda da zero nella città di Vallerossa e falla crescere."},
- {id:"aiutoregista",name:"AiutoRegistApp",ab:"RG",c:"#e0384c",cat:"teatro",url:G+"AiutoRegistApp/",desc:"Il copione di regia: prove, decisioni e copioni per gli attori."},
- {id:"stageplanner",name:"Stage Planner",ab:"SP",c:"#c9a46a",cat:"teatro",url:G+"stageplanner/",desc:"Planimetrie teatrali e gestione degli oggetti di scena."},
- {id:"palcoscenico",name:"Palcoscenico",ab:"PS",c:"#ff7a3d",cat:"teatro",url:G+"Palcoscenico/",desc:"Lettore teatrale: legge le battute ad alta voce per provare la parte."},
- {id:"festalive",name:"FestaLive",ab:"FL",c:"#ff5a5f",cat:"musica",url:G+"FestaLive/",desc:"Console DJ a due piatti e karaoke per animare le feste."},
- {id:"discoremix",name:"Discoremix",ab:"DR",c:"#b14dff",cat:"musica",url:G+"discoremix/",desc:"Remix da discoteca nel browser e Suno Lab per i prompt."},
- {id:"studio",name:"GPverse Studio",ab:"ST",c:"#22e4ff",cat:"video",url:G+"Studio/",desc:"Video per YouTube, Shorts e Reels da foto, video e musica, con sottotitoli automatici."},
- {id:"onair",name:"GPverse OnAir",ab:"OA",c:"#00e5ff",cat:"video",url:G+"OnAir/",desc:"Studio di registrazione per podcast: regia, teleprompter, mixer ed export MP3."},
- {id:"engine",name:"GPverse Engine · Atelier",ab:"EN",c:"#ffd23f",cat:"video",url:G+"gpverse-engine/atelier/",desc:"Il motore grafico dei giochi GPverse: sprite 2D e modelli 3D da una ricetta."},
- {id:"notes",name:"GPverse Notes",ab:"NO",c:"#5aa0ff",cat:"strumenti",url:G+"Notes/",desc:"Appunti a tastiera, a mano libera e a voce, con trascrizione."},
- {id:"galleggi",name:"GalleggiApp",ab:"GA",c:"#3fd2c7",cat:"strumenti",url:G+"GalleggiApp/",desc:"I conti di casa: movimenti, spese ricorrenti, limiti per categoria."},
- {id:"benzina",name:"BenzinApp",ab:"BZ",c:"#ff9a3d",cat:"strumenti",url:G+"BenzinApp/",desc:"Prezzi dei carburanti per fare il pieno al prezzo giusto."},
- {id:"cucina",name:"In Cucina con Paolo",ab:"IC",c:"#ff7a8a",cat:"casa",url:G+"InCucinaConPaolo/",desc:"Il ricettario: crea, importa da link e video, svuota frigo, lista della spesa."},
- {id:"fitmind",name:"Fit & Mind",ab:"FM",c:"#3dff8a",cat:"casa",url:G+"fit-and-mind/",desc:"Allenamento a corpo libero adattivo e meditazione guidata ogni giorno."},
- {id:"salvadanaio",name:"Salvadanaio Digitale",ab:"SD",c:"#ffd23f",cat:"casa",url:G+"QuaresimApp/",desc:"QuaresimApp: il salvadanaio digitale."},
- {id:"piazzetta",name:"Caffè La Piazzetta",ab:"CP",c:"#c08a5a",cat:"altro",url:G+"PiazzettApp/",desc:"PiazzettApp, l'app del Caffè La Piazzetta."},
- {id:"cv",name:"CV Paolo Galimberti",ab:"CV",c:"#a39cc9",cat:"altro",url:G+"cv/",desc:"Il curriculum online, in italiano e in inglese."}
+ {id:"microrush",name:"Micro Rush",cat:"g-azione",url:G+"Mocromachines-2026/",desc:"Corse di macchinine in miniatura sul tavolo di casa, come Micro Machines."},
+ {id:"nailcap",name:"Nailcap",cat:"g-carte",url:G+"Lemmings2026/",desc:"Puzzle alla Lemmings: guida la folla di funghetti assegnando i ruoli."},
+ {id:"sacroimperio",name:"Saint Seiya: Sacro Imperio",cat:"g-gdr",url:"https://nested-sees-examinations-academy.trycloudflare.com/avventura/",desc:"GDR punta e clicca nel Grande Tempio. Gira sul PC di casa: dev'essere acceso."},
+ {id:"dndalone",name:"D&D Alone",cat:"g-gdr",url:G+"D-Dalone/",desc:"Dungeons & Dragons in solitaria, con Claude come master. Serve la chiave API."},
+ {id:"ombra",name:"Ombra & Corona",cat:"g-strategia",url:G+"Ombra-Corona-/",desc:"Strategia in tempo reale 3D in un mondo fantasy dal sapore tolkieniano."},
+ {id:"marealto",name:"Mare Alto",cat:"g-survival",url:G+"MareAlto/",desc:"Survival in un'Italia sommersa, 400 anni nel futuro."},
+ {id:"riftfall",name:"RIFTFALL",cat:"g-azione",url:G+"riftfall/",desc:"Robot giganti contro kaiju: accademia, rapporti e combattimenti in cabina."},
+ {id:"eternia",name:"Masters of Eternia TCG",cat:"g-carte",url:G+"master-of-eternia/",desc:"Duello di carte alla Magic a tema He-Man contro la CPU."},
+ {id:"gorilla",name:"Gorilla 2026",cat:"g-strategia",url:G+"Gorilla2026/",desc:"Duello di banane tra i grattacieli con lo spirito di Worms."},
+ {id:"novanta",name:"Novanta",cat:"g-gestionali",url:G+"GPcalcio/",desc:"Una vita intera nel calcio, dai Piccoli Amici alla Serie A."},
+ {id:"dazero",name:"DaZero",cat:"g-gestionali",url:G+"DaZero/",desc:"Crea la tua azienda da zero nella città di Vallerossa e falla crescere."},
+ {id:"aiutoregista",name:"AiutoRegistApp",cat:"teatro",url:G+"AiutoRegistApp/",desc:"Il copione di regia: prove, decisioni e copioni per gli attori."},
+ {id:"stageplanner",name:"Stage Planner",cat:"teatro",url:G+"stageplanner/",desc:"Planimetrie teatrali e gestione degli oggetti di scena."},
+ {id:"palcoscenico",name:"Palcoscenico",cat:"teatro",url:G+"Palcoscenico/",desc:"Lettore teatrale: legge le battute ad alta voce per provare la parte."},
+ {id:"festalive",name:"FestaLive",cat:"musica",url:G+"FestaLive/",desc:"Console DJ a due piatti e karaoke per animare le feste."},
+ {id:"discoremix",name:"Discoremix",cat:"musica",url:G+"discoremix/",desc:"Remix da discoteca nel browser e Suno Lab per i prompt."},
+ {id:"studio",name:"GPverse Studio",cat:"video",url:G+"Studio/",desc:"Video per YouTube, Shorts e Reels da foto, video e musica, con sottotitoli automatici."},
+ {id:"onair",name:"GPverse OnAir",cat:"video",url:G+"OnAir/",desc:"Studio di registrazione per podcast: regia, teleprompter, mixer ed export MP3."},
+ {id:"engine",name:"GPverse Engine · Atelier",cat:"video",url:G+"gpverse-engine/atelier/",desc:"Il motore grafico dei giochi GPverse: sprite 2D e modelli 3D da una ricetta."},
+ {id:"notes",name:"GPverse Notes",cat:"strumenti",url:G+"Notes/",desc:"Appunti a tastiera, a mano libera e a voce, con trascrizione."},
+ {id:"galleggi",name:"GalleggiApp",cat:"strumenti",url:G+"GalleggiApp/",desc:"I conti di casa: movimenti, spese ricorrenti, limiti per categoria."},
+ {id:"benzina",name:"BenzinApp",cat:"strumenti",url:G+"BenzinApp/",desc:"Prezzi dei carburanti per fare il pieno al prezzo giusto."},
+ {id:"cucina",name:"In Cucina con Paolo",cat:"casa",url:G+"InCucinaConPaolo/",desc:"Il ricettario: crea, importa da link e video, svuota frigo, lista della spesa."},
+ {id:"fitmind",name:"Fit & Mind",cat:"casa",url:G+"fit-and-mind/",desc:"Allenamento a corpo libero adattivo e meditazione guidata ogni giorno."},
+ {id:"salvadanaio",name:"Salvadanaio Digitale",cat:"casa",url:G+"QuaresimApp/",desc:"QuaresimApp: collette e offerte, con esportazione dei dati."},
+ {id:"piazzetta",name:"Caffè La Piazzetta",cat:"altro",url:G+"PiazzettApp/",desc:"Il sito del Caffè La Piazzetta: menù, orari, feste e pannello admin."},
+ {id:"cv",name:"CV Paolo Galimberti",cat:"altro",url:G+"cv/",desc:"Il curriculum online, in italiano e in inglese."}
 ];
-const DEF_CATS = [{id:"giochi",name:"Giochi"},{id:"teatro",name:"Teatro"},{id:"musica",name:"Musica e feste"},{id:"video",name:"Video e creatività"},{id:"strumenti",name:"Strumenti"},{id:"casa",name:"Casa e benessere"},{id:"altro",name:"Altro"}];
+const DEF_CATS = [
+ {id:"giochi",name:"Giochi"},
+ {id:"g-azione",name:"Azione e corse",parent:"giochi"},{id:"g-strategia",name:"Strategia",parent:"giochi"},{id:"g-gdr",name:"GDR e avventura",parent:"giochi"},
+ {id:"g-survival",name:"Survival",parent:"giochi"},{id:"g-carte",name:"Carte e puzzle",parent:"giochi"},{id:"g-gestionali",name:"Gestionali e sport",parent:"giochi"},
+ {id:"teatro",name:"Teatro"},{id:"musica",name:"Musica e feste"},{id:"video",name:"Video e creatività"},
+ {id:"strumenti",name:"Strumenti"},{id:"casa",name:"Casa e benessere"},{id:"altro",name:"Altro"}];
 const NONE = {id:"_none",name:"Senza categoria"};
-const COLORS = ["#ff3ea5","#22e4ff","#ffd23f","#3dff8a","#b14dff","#ff7a3d","#5aa0ff"];
+
+/* ---------- il cervello dei Consigli: cosa fa ogni app e come si legano ---------- */
+const TAGS = {
+ microrush:["gioco","corse","arcade"], nailcap:["gioco","puzzle"], sacroimperio:["gioco","gdr","saint seiya","pc di casa"],
+ dndalone:["gioco","gdr","ai claude"], ombra:["gioco","strategia","3d"], marealto:["gioco","survival","open world"],
+ riftfall:["gioco","azione","gestione relazioni"], eternia:["gioco","carte"], gorilla:["gioco","strategia","arcade"],
+ novanta:["gioco","calcio","gestionale","carriera"], dazero:["gioco","gestionale","azienda","open world"],
+ aiutoregista:["teatro","copione","prove","attori","locandina"], stageplanner:["teatro","planimetria","oggetti di scena","scene","pdf"],
+ palcoscenico:["teatro","copione","voce","prove","attori"],
+ festalive:["audio","musica","dj","mixer","feste","karaoke"], discoremix:["audio","musica","remix","bpm","esporta audio"],
+ studio:["video","youtube","sottotitoli whisper","montaggio","microfono","esporta video"],
+ onair:["audio","podcast","microfono","teleprompter","mixer","esporta video","youtube"],
+ engine:["grafica","sprite","3d","giochi"],
+ notes:["appunti","voce","trascrizione","sottotitoli whisper","sincronizzazione"],
+ galleggi:["soldi","budget","spese","carburanti"], benzina:["carburanti","prezzi","auto"],
+ cucina:["cucina","ricette","spesa","salute"], fitmind:["benessere","allenamento","meditazione","salute"],
+ salvadanaio:["soldi","collette","offerte"], piazzetta:["sito","locale","menù"], cv:["sito","personale"]
+};
+const KB = [
+ {id:"benzina-in-galleggi", kind:"incluso", apps:["benzina","galleggi"], title:"BenzinApp è già dentro GalleggiApp",
+  why:"I prezzi dei carburanti ora li mostra GalleggiApp, aggiornati ogni mattina dal PC di casa. Tenerle entrambe vuol dire due posti per la stessa cosa.",
+  idea:"Nascondi BenzinApp dal Nexus e, se non ti serve più, archivia il repo.", act:{hide:"benzina"}},
+ {id:"suite-teatro", kind:"complementari", apps:["aiutoregista","stageplanner","palcoscenico"], title:"Teatro: tre app che fanno pezzi dello stesso lavoro",
+  why:"AiutoRegistApp tiene il copione di regia e le decisioni delle prove, Stage Planner disegna le scene e gli oggetti, Palcoscenico legge le battute per provare. Il copione oggi vive in due posti diversi.",
+  idea:"Farle parlare: Palcoscenico che legge il copione direttamente da AiutoRegistApp, e le scene di Stage Planner collegate alle scene del copione. Oppure una suite unica con tre schede.", act:{group:"teatro"}},
+ {id:"audio-video", kind:"complementari", apps:["onair","studio"], title:"OnAir registra, Studio monta",
+  why:"OnAir registra podcast ed esporta video per YouTube; Studio monta video per YouTube con sottotitoli. Fanno due tappe dello stesso percorso.",
+  idea:"Un pulsante «Manda a Studio» in OnAir, così la registrazione passa al montaggio senza scaricare e ricaricare file."},
+ {id:"whisper", kind:"doppione", apps:["studio","notes"], title:"Due trascrizioni vocali fatte due volte",
+  why:"Studio e Notes usano entrambi Whisper per trasformare la voce in testo, ognuno con il suo codice.",
+  idea:"Un unico modulo di trascrizione GPverse, condiviso: si migliora una volta e migliora ovunque."},
+ {id:"musica", kind:"sovrapposte", apps:["festalive","discoremix"], title:"FestaLive e Discoremix lavorano entrambe sulla musica",
+  why:"FestaLive ha due piatti, mixer ed EQ; Discoremix aggiunge cassa, hi-hat e sidechain a un brano. Sono due banchi audio separati.",
+  idea:"Portare il remix di Discoremix dentro FestaLive come effetto sul deck, oppure tenerle separate se le usi in momenti diversi."},
+ {id:"engine-icone", kind:"miglioria", apps:["engine"], title:"9 app senza un'icona propria",
+  why:"Micro Rush, Sacro Imperio, D&D Alone, Mare Alto, Stage Planner, Discoremix, Studio, PiazzettApp e CV non hanno un'icona nel loro repo, quindi qui mostrano il logo GPverse.",
+  idea:"Dare a ognuna la sua icona nel repo: il Nexus la userà da solo."},
+ {id:"sacro-link", kind:"attenzione", apps:["sacroimperio"], title:"Il link di Sacro Imperio cambia",
+  why:"Gira sul PC di casa tramite un tunnel Cloudflare temporaneo: ogni volta che il tunnel riparte l'indirizzo cambia e il Nexus resta con quello vecchio.",
+  idea:"Un tunnel con nome fisso, oppure pubblicare la parte giocabile su GitHub Pages come gli altri giochi."}
+];
+const KIND = {incluso:["Inclusa in un'altra","#f87171"], doppione:["Doppione","#f87171"], sovrapposte:["Si sovrappongono","#fbbf24"], complementari:["Complementari","#22d3ee"], miglioria:["Miglioria","#a78bfa"], attenzione:["Attenzione","#fbbf24"], uso:["Uso","#34d399"], struttura:["Ordine","#a78bfa"], ai:["Claude","#ff3ea5"]};
 
 /* ---------- stato ---------- */
-let S = {v:2, cats:DEF_CATS, place:{}, custom:[]};
-let ready = false, db = null, ref = null, synced = false, cur = "all", moving = null;
+let S = {v:3, cats:DEF_CATS, place:{}, custom:[], hidden:[], dismissed:[]};
+let ready=false, db=null, ref=null, synced=false, moving=null, openId=null, view="home";
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const local = {get(k,d){try{const v=localStorage.getItem("gpn_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("gpn_"+k,JSON.stringify(v))}catch(e){}}};
 const uid = p => p + "-" + Math.random().toString(36).slice(2,8);
+const strs = x => Array.isArray(x) ? x.filter(s=>typeof s==="string") : [];
 const clean = o => {
- let cs = Array.isArray(o?.cats)&&o.cats.length ? o.cats.filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name)})) : DEF_CATS;
- if ((o?.v|0) < 2) cs = [...cs, ...DEF_CATS.filter(d=>!cs.some(c=>c.id===d.id))]; // dalla V.1.1.0: nuove categorie
- return {v:2, cats:cs, place:o?.place&&typeof o.place==="object"?o.place:{},
-  custom:Array.isArray(o?.custom)?o.custom.filter(a=>a&&a.id&&/^https:\/\//.test(a.url||"")).map(a=>({id:String(a.id),name:String(a.name||"App"),url:String(a.url),desc:String(a.desc||""),icon:/^https:\/\//.test(a.icon||"")?String(a.icon):"",c:/^#[0-9a-f]{6}$/i.test(a.c)?a.c:"#22e4ff"})):[]};
+ let cs = Array.isArray(o?.cats)&&o.cats.length ? o.cats.filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name),parent:c.parent?String(c.parent):undefined})) : DEF_CATS.map(c=>({...c}));
+ const v = o?.v|0;
+ if (v < 2) cs = [...cs, ...DEF_CATS.filter(d=>!d.parent && !cs.some(c=>c.id===d.id))];
+ if (v < 3) cs = [...cs, ...DEF_CATS.filter(d=>d.parent && !cs.some(c=>c.id===d.id) && cs.some(c=>c.id===d.parent))];
+ const tops = new Set(cs.filter(c=>!c.parent).map(c=>c.id));
+ cs = cs.map(c=>({id:c.id,name:c.name,...(c.parent && tops.has(c.parent) && c.parent!==c.id ? {parent:c.parent} : {})}));
+ return {v:3, cats:cs, place:o?.place&&typeof o.place==="object"?o.place:{}, hidden:strs(o?.hidden), dismissed:strs(o?.dismissed),
+  custom:Array.isArray(o?.custom)?o.custom.filter(a=>a&&a.id&&/^https:\/\//.test(a.url||"")).map(a=>({id:String(a.id),name:String(a.name||"App"),url:String(a.url),desc:String(a.desc||""),icon:/^https:\/\//.test(a.icon||"")?String(a.icon):""})):[]};
 };
 
-const all = () => [...APPS, ...S.custom];
+const every = () => [...APPS, ...S.custom];
+const all = () => every().filter(a=>!S.hidden.includes(a.id));
+const byId = id => every().find(a=>a.id===id);
 const catOf = a => { const c = S.place[a.id] ?? a.cat; return S.cats.some(x=>x.id===c) ? c : NONE.id; };
-const cats = () => { const l=[...S.cats]; if (all().some(a=>catOf(a)===NONE.id)) l.push(NONE); return l; };
-const abbr = n => (n.match(/[A-Za-zÀ-ú0-9]+/g)||["?"]).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const tops = () => S.cats.filter(c=>!c.parent);
+const kids = id => S.cats.filter(c=>c.parent===id);
+const pathOf = a => { const c=S.cats.find(x=>x.id===catOf(a)); if(!c) return NONE.name; const p=c.parent&&S.cats.find(x=>x.id===c.parent); return p ? p.name+" › "+c.name : c.name; };
+const iconSrc = a => a.icon ? a.icon : HAS_ICON.includes(a.id) ? `icons/apps/${a.id}.webp` : DEF_ICON;
+const icon = a => `<img src="${esc(iconSrc(a))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${DEF_ICON}'">`;
+const canFrame = /github\.io$/.test(location.hostname) || location.protocol==="file:" || location.hostname==="localhost";
 
 function save(){
- local.set("state", S);
- render();
+ local.set("state", S); render();
  if (db && synced) ref.set(JSON.parse(JSON.stringify(S))).catch(()=>setSync("off","Non sono riuscito a salvare online: la modifica resta su questo dispositivo."));
 }
-function setSync(kind, t){
- $("sync").innerHTML = kind==="ok" ? "<b>●</b> Sincronizzato tra i tuoi dispositivi" : kind==="off" ? '<b class="off">●</b> '+esc(t) : esc(t);
-}
+let syncTxt = "Caricamento…";
+function setSync(kind, t){ syncTxt = kind==="ok" ? "<b>●</b> Sincronizzato tra i tuoi dispositivi" : kind==="off" ? '<b class="off">●</b> '+esc(t) : esc(t); const s=document.querySelector(".sync"); if(s) s.innerHTML=syncTxt; }
 
-/* ---------- disegno ---------- */
-function tile(a){
- return `<article class="app" style="--c:${esc(a.c)}">
-  <a class="go" href="${esc(a.url)}" target="_blank" rel="noopener" data-open="${esc(a.id)}" aria-label="Apri ${esc(a.name)}"></a>
-  <div class="ic" aria-hidden="true">${icon(a)}</div>
-  <div class="t"><h3>${esc(a.name)}</h3><p>${esc(a.desc||"")}</p></div>
-  <button class="more" data-move="${esc(a.id)}" aria-label="Sposta ${esc(a.name)}">⋯</button>
- </article>`;
+/* ---------- barra laterale ad albero ---------- */
+let collapsed = local.get("collapsed", []);
+function appRow(a){
+ return `<li class="ai"><button class="row ${a.id===openId?"on":""}" data-app="${esc(a.id)}" title="${esc(a.desc||"")}"><span class="ic">${icon(a)}</span><span class="nm">${esc(a.name)}</span></button><button class="more" data-move="${esc(a.id)}" aria-label="Sposta o nascondi ${esc(a.name)}">⋯</button></li>`;
 }
-function render(){
+const chev = '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+function group(c, list, depth, q){
+ const apps = list.filter(a=>catOf(a)===c.id);
+ const subs = depth ? [] : kids(c.id);
+ const subHtml = subs.map(s=>group(s,list,1,q)).join("");
+ const n = apps.length + subs.reduce((t,s)=>t+list.filter(a=>catOf(a)===s.id).length,0);
+ if (!n && (q || depth)) return "";
+ const closed = !q && collapsed.includes(c.id);
+ return `<li class="d${depth} ${closed?"closed":""}"><button class="gh" data-tog="${esc(c.id)}" aria-expanded="${!closed}">${chev}${esc(c.name)}<em>${n}</em></button><ul>${apps.map(appRow).join("")}${subHtml}</ul></li>`;
+}
+function renderTree(){
  const q = $("q").value.trim().toLowerCase();
- const list = all().filter(a => !q || (a.name+" "+(a.desc||"")).toLowerCase().includes(q));
- const cs = cats();
- if (cur!=="all" && !cs.some(c=>c.id===cur)) cur="all";
- $("chips").innerHTML = [{id:"all",name:"Tutte"},...cs].map(c=>{
-  const n = c.id==="all" ? all().length : all().filter(a=>catOf(a)===c.id).length;
-  return `<button class="chip ${c.id===cur?"on":""}" data-chip="${esc(c.id)}">${esc(c.name)}<i>${n}</i></button>`;
- }).join("");
- const shown = cs.filter(c=>cur==="all"||c.id===cur);
- const html = shown.map(c=>{
-  const apps = list.filter(a=>catOf(a)===c.id);
-  if (!apps.length && (q || cur==="all")) return "";
-  return `<section class="sec" id="cat-${esc(c.id)}"><h2>${esc(c.name)} <i>${apps.length}</i></h2>
-   ${apps.length?`<div class="grid">${apps.map(tile).join("")}</div>`:`<p class="empty">Nessuna app qui per ora: spostane una con ⋯ oppure aggiungine una nuova.</p>`}</section>`;
- }).join("");
- $("list").innerHTML = html || `<p class="empty">Nessuna app trovata.</p>`;
- // recenti (solo su questo dispositivo)
- const rec = local.get("recent",[]).map(id=>all().find(a=>a.id===id)).filter(Boolean).slice(0,6);
- $("recent").hidden = !rec.length || !!q;
- $("rrow").innerHTML = rec.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener" data-open="${esc(a.id)}" style="--c:${esc(a.c)}"><span class="ic s">${icon(a)}</span>${esc(a.name)}</a>`).join("");
+ const list = all().filter(a => !q || (a.name+" "+(a.desc||"")+" "+(TAGS[a.id]||[]).join(" ")).toLowerCase().includes(q));
+ const gs = [...tops(), ...(all().some(a=>catOf(a)===NONE.id)?[NONE]:[])];
+ $("tree").innerHTML = gs.map(c=>group(c,list,0,q)).join("") || `<li class="hint" style="padding:8px">Nessuna app trovata.</li>`;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", !openId && t.dataset.view===view));
 }
 
-/* ---------- finestre ---------- */
+/* ---------- vista Home ---------- */
+function card(a){ return `<button class="card" data-app="${esc(a.id)}"><span class="ic">${icon(a)}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc||"")}</small></span></button>`; }
+function renderHome(){
+ const uses = local.get("uses",{});
+ const rec = local.get("recent",[]).map(byId).filter(a=>a&&!S.hidden.includes(a.id)).slice(0,6);
+ const nTips = tips().length;
+ let h = `<div class="page"><h1>Ciao Paolo</h1><p class="lead">${all().length} app GPverse in ${tops().length} categorie. Scegline una a sinistra o qui sotto.</p>
+  <div class="stat"><div><b>${all().length}</b><span>app</span></div><div><b>${S.cats.length}</b><span>categorie e sottocategorie</span></div>
+  <div><b>${Object.values(uses).reduce((t,u)=>t+(u.n||0),0)}</b><span>aperture da qui</span></div>
+  <button class="card" data-view="tips" style="width:auto;min-width:200px"><span><b style="color:var(--pink)">${nTips} consigli</b><small>Doppioni, app complementari, cose da sistemare</small></span></button></div>`;
+ if (rec.length) h += `<h2>Aperte di recente</h2><div class="cards">${rec.map(card).join("")}</div>`;
+ for (const c of [...tops(), NONE]){
+  const ids = [c.id, ...kids(c.id).map(k=>k.id)];
+  const apps = all().filter(a=>ids.includes(catOf(a)));
+  if (apps.length) h += `<h2>${esc(c.name)} <i>${apps.length}</i></h2><div class="cards">${apps.map(card).join("")}</div>`;
+ }
+ if (S.hidden.length) h += `<h2>Nascoste <i>${S.hidden.length}</i></h2><p class="hid">${S.hidden.map(id=>byId(id)).filter(Boolean).map(a=>`<button data-unhide="${esc(a.id)}">Mostra ${esc(a.name)}</button>`).join("")}</p>`;
+ h += `<p class="sync">${syncTxt}</p></div>`;
+ $("view").innerHTML = h;
+}
+
+/* ---------- Consigli ---------- */
+function tips(){
+ const out = [];
+ const vis = id => byId(id) && !S.hidden.includes(id);
+ for (const k of KB) if (!S.dismissed.includes(k.id) && k.apps.some(vis)) out.push(k);
+ // sovrapposizioni trovate dai tag e non già spiegate
+ const known = new Set(KB.flatMap(k=>k.apps.length>1?[k.apps.slice().sort().join("|")]:[]));
+ const ids = all().map(a=>a.id).filter(id=>TAGS[id] && !(TAGS[id].includes("gioco")));
+ for (let i=0;i<ids.length;i++) for (let j=i+1;j<ids.length;j++){
+  const A=new Set(TAGS[ids[i]]), B=TAGS[ids[j]]; const inter=B.filter(t=>A.has(t)); const uni=new Set([...A,...B]).size;
+  const key=[ids[i],ids[j]].sort().join("|"), tid="auto-"+key;
+  const coveredBy = KB.some(k=>k.apps.includes(ids[i])&&k.apps.includes(ids[j]));
+  if (inter.length>=2 && inter.length/uni>=.25 && !coveredBy && !known.has(key) && !S.dismissed.includes(tid))
+   out.push({id:tid, kind:"sovrapposte", apps:[ids[i],ids[j]], title:`${byId(ids[i]).name} e ${byId(ids[j]).name} hanno parti in comune`, why:`Entrambe lavorano su: ${inter.join(", ")}.`, idea:"Valuta se una delle due può assorbire l'altra, o se basta collegarle."});
+ }
+ // uso
+ const uses = local.get("uses",{}), first = local.get("first", Date.now()), now = Date.now(), DAY=864e5;
+ if (now-first > 30*DAY){
+  const idle = all().filter(a=>!uses[a.id] || now-uses[a.id].t > 60*DAY);
+  if (idle.length && !S.dismissed.includes("idle-"+idle.length)) out.push({id:"idle-"+idle.length, kind:"uso", apps:idle.slice(0,12).map(a=>a.id), title:`${idle.length} app che non apri da più di due mesi`, why:"Lo dice il Nexus contando le aperture fatte da questo dispositivo.", idea:"Se non ti servono più, nascondile: restano recuperabili dalla Home."});
+ } else out.push({id:"_learn", kind:"uso", apps:[], title:"Sto imparando come usi le app", why:"Conto le aperture fatte dal Nexus su questo dispositivo. Dopo un mese ti segnalo le app che non usi.", idea:"", fixed:true});
+ // ordine
+ for (const c of S.cats){ const n=all().filter(a=>catOf(a)===c.id).length + kids(c.id).reduce((t,k)=>t+all().filter(a=>catOf(a)===k.id).length,0);
+  if (n===1 && !S.dismissed.includes("lone-"+c.id)) out.push({id:"lone-"+c.id, kind:"struttura", apps:all().filter(a=>catOf(a)===c.id).map(a=>a.id), title:`«${c.name}» contiene una sola app`, why:"Una categoria con un'app sola allunga il menù senza aiutare a trovare le cose.", idea:"Spostala in una categoria vicina ed elimina questa."}); }
+ return [...out, ...local.get("aiTips",[]).filter(t=>!S.dismissed.includes(t.id))];
+}
+function tipHtml(t){
+ const [kl,kc] = KIND[t.kind]||KIND.miglioria;
+ const apps = t.apps.map(byId).filter(Boolean);
+ const act = t.act?.hide && !S.hidden.includes(t.act.hide) ? `<button class="pri" data-hide="${esc(t.act.hide)}">Nascondi ${esc(byId(t.act.hide)?.name)}</button>` : "";
+ return `<div class="tip" style="--k:${kc}"><h3><span class="k">${esc(kl)}</span>${esc(t.title)}</h3><p>${esc(t.why)}</p>${t.idea?`<p><b style="color:var(--ink)">Idea:</b> ${esc(t.idea)}</p>`:""}
+  ${apps.length?`<div class="apps">${apps.map(a=>`<button data-app="${esc(a.id)}"><span class="ic">${icon(a)}</span>${esc(a.name)}</button>`).join("")}</div>`:""}
+  ${t.fixed?"":`<div class="do">${act}<button data-dismiss="${esc(t.id)}">Ignora</button></div>`}</div>`;
+}
+function renderTips(){
+ const ts = tips(), key = local.get("aiKey","");
+ $("view").innerHTML = `<div class="page"><h1>Consigli di Nexus</h1><p class="lead">Doppioni, app che si completano, cose da sistemare. Il Nexus le trova da quello che sa di ogni app e da come le usi.</p>
+ <div class="aibox"><b>Chiedi a Claude un'analisi più profonda</b><p>Manda a Claude l'elenco delle app con descrizioni, categorie e quante volte le apri, e riceve nuovi consigli. Serve una chiave API Anthropic, come in D&D Alone: resta solo su questo dispositivo e non finisce nell'esportazione.</p>
+  ${canFrame?`<div class="r"><input id="aiKey" type="password" autocomplete="off" placeholder="Chiave API (sk-ant-…)" value="${key?"••••••••":""}"><button class="pri" id="aiGo">Analizza</button>${key?'<button id="aiForget">Dimentica la chiave</button>':""}</div><p class="msg" id="aiMsg"></p>`:`<p class="msg">Disponibile nella versione su GitHub Pages.</p>`}</div>
+ ${ts.map(tipHtml).join("") || `<p class="lead">Nessun consiglio aperto: tutto in ordine.</p>`}
+ ${S.dismissed.length?`<p class="hid">Hai ignorato ${S.dismissed.length} consigli. <button data-undismiss>Mostrali di nuovo</button></p>`:""}</div>`;
+}
+async function askClaude(){
+ const inp=$("aiKey"), msg=$("aiMsg"); let key=local.get("aiKey","");
+ if (inp.value && !inp.value.startsWith("•")) { key=inp.value.trim(); }
+ if (!/^sk-ant-/.test(key)) { msg.textContent="Incolla una chiave API Anthropic valida (inizia con sk-ant-)."; return; }
+ local.set("aiKey", key); msg.textContent="Claude sta guardando le tue app…"; $("aiGo").disabled=true;
+ const uses=local.get("uses",{});
+ const catalog = every().map(a=>({id:a.id,nome:a.name,descrizione:a.desc,categoria:pathOf(a),funzioni:TAGS[a.id]||[],aperture:uses[a.id]?.n||0,nascosta:S.hidden.includes(a.id)}));
+ const prompt = `Sei il consulente di GPverse, l'etichetta software di Paolo. Questo è il catalogo delle sue app (JSON):\n${JSON.stringify(catalog)}\n\nConsigli già noti, da non ripetere: ${KB.map(k=>k.title).join("; ")}.\n\nTrova fino a 6 consigli nuovi e concreti: app doppie o incluse in altre, app complementari da collegare, funzioni da spostare, categorie da riordinare, app da nascondere. Rispondi SOLO con un array JSON di oggetti {"tipo":"doppione|sovrapposte|complementari|miglioria|struttura","app":[id...],"titolo":"...","perche":"...","idea":"..."} in italiano, frasi brevi.`;
+ try{
+  const r = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:2000,messages:[{role:"user",content:prompt}]})});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j?.error?.message||("errore "+r.status));
+  const txt = (j.content||[]).map(c=>c.text||"").join(""); const arr = JSON.parse(txt.slice(txt.indexOf("["), txt.lastIndexOf("]")+1));
+  const kinds = Object.keys(KIND);
+  const got = arr.slice(0,6).map((t,i)=>({id:"ai-"+Date.now()+"-"+i, kind:kinds.includes(t.tipo)?t.tipo:"ai", apps:strs(t.app).filter(id=>byId(id)), title:String(t.titolo||"Consiglio"), why:String(t.perche||""), idea:String(t.idea||"")}));
+  local.set("aiTips", got); renderTips(); render();
+ }catch(e){ msg.textContent = "Claude non ha risposto: "+e.message; $("aiGo").disabled=false; }
+}
+
+/* ---------- aprire le app ---------- */
+const frame=$("frame"), loading=$("loading");
+frame.addEventListener("load", ()=>loading.classList.remove("on"));
+function openApp(id){
+ const a = byId(id); if (!a) return;
+ openId = id; document.body.classList.remove("navon");
+ const u=local.get("uses",{}); u[id]={n:(u[id]?.n||0)+1,t:Date.now()}; local.set("uses",u);
+ const r=local.get("recent",[]).filter(x=>x!==id); r.unshift(id); local.set("recent",r.slice(0,8));
+ $("barIc").hidden=false; $("barIc").innerHTML=icon(a); $("barT").textContent=a.name; $("barS").textContent=pathOf(a);
+ $("acts").hidden=false; $("extA").href=a.url;
+ try{ history.replaceState(null,"","#"+id) }catch(e){}
+ if (canFrame){
+  $("view").innerHTML=""; frame.style.display="block"; loading.classList.add("on");
+  if (frame.dataset.id!==id){ frame.dataset.id=id; frame.src=a.url; } else loading.classList.remove("on");
+  $("reload").hidden=false;
+ } else {
+  $("reload").hidden=true; frame.style.display="none";
+  $("view").innerHTML = `<div class="page"><div class="ext"><span class="ic" style="width:64px;height:64px;display:inline-block;border-radius:14px">${icon(a)}</span><h1 style="margin-top:12px">${esc(a.name)}</h1><p>${esc(a.desc||"")}</p><p class="hint">Qui le app si aprono in una finestra a parte. Nella versione su GitHub Pages si aprono qui dentro.</p><a href="${esc(a.url)}" target="_blank" rel="noopener">Apri ${esc(a.name)} ↗</a></div></div>`;
+ }
+ renderTree();
+}
+function closeApp(){
+ openId=null; frame.style.display="none"; frame.removeAttribute("src"); delete frame.dataset.id; loading.classList.remove("on");
+ $("acts").hidden=true; $("barIc").hidden=true;
+ try{ history.replaceState(null,"",location.pathname) }catch(e){}
+ show(view);
+}
+function show(v){
+ view=v; if (openId) { openId=null; frame.style.display="none"; frame.removeAttribute("src"); delete frame.dataset.id; $("acts").hidden=true; $("barIc").hidden=true; try{history.replaceState(null,"",location.pathname)}catch(e){} }
+ $("barT").textContent = v==="tips" ? "Consigli" : "Home"; $("barS").textContent="GPverse Nexus";
+ v==="tips" ? renderTips() : renderHome(); document.body.classList.remove("navon"); $("stage").scrollTop=0; renderTree();
+}
+function render(){ renderTree(); const n=tips().filter(t=>!t.fixed).length; $("tipN").hidden=!n; $("tipN").textContent=n; if(!openId) (view==="tips"?renderTips:renderHome)(); }
+
+/* ---------- clic ---------- */
 const open = id => $(id).classList.add("open");
 const close = el => el.closest(".modal").classList.remove("open");
 document.addEventListener("click", e=>{
  const t = e.target;
  if (t.closest("[data-close]")) return close(t.closest("[data-close]"));
  if (t.classList.contains("modal")) return t.classList.remove("open");
- const ch = t.closest("[data-chip]"); if (ch){ cur = ch.dataset.chip; render(); scrollTo({top:0}); return; }
- const o = t.closest("[data-open]"); if (o){ const r=local.get("recent",[]).filter(x=>x!==o.dataset.open); r.unshift(o.dataset.open); local.set("recent",r.slice(0,8)); setTimeout(render,400); return; }
  const m = t.closest("[data-move]"); if (m) return openMove(m.dataset.move);
- const mv = t.closest("[data-to]"); if (mv){ S.place[moving]=mv.dataset.to; save(); close(mv); return; }
+ const ap = t.closest("[data-app]"); if (ap) return openApp(ap.dataset.app);
+ const vw = t.closest("[data-view]"); if (vw) return show(vw.dataset.view);
+ const tg = t.closest("[data-tog]"); if (tg){ const id=tg.dataset.tog; collapsed = collapsed.includes(id)?collapsed.filter(x=>x!==id):[...collapsed,id]; local.set("collapsed",collapsed); renderTree(); return; }
+ const to = t.closest("[data-to]"); if (to){ S.place[moving]=to.dataset.to; save(); close(to); if(openId===moving) $("barS").textContent=pathOf(byId(moving)); return; }
+ const hd = t.closest("[data-hide]"); if (hd){ if(!guard())return; S.hidden=[...new Set([...S.hidden,hd.dataset.hide])]; if(openId===hd.dataset.hide) closeApp(); save(); return; }
+ const uh = t.closest("[data-unhide]"); if (uh){ S.hidden=S.hidden.filter(x=>x!==uh.dataset.unhide); save(); return; }
+ const ds = t.closest("[data-dismiss]"); if (ds){ if(!guard())return; S.dismissed=[...new Set([...S.dismissed,ds.dataset.dismiss])]; save(); return; }
+ if (t.closest("[data-undismiss]")){ S.dismissed=[]; save(); return; }
+ if (t.id==="aiGo") return askClaude();
+ if (t.id==="aiForget"){ local.set("aiKey",""); renderTips(); return; }
 });
-addEventListener("keydown", e=>{ if(e.key==="Escape") document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open")); });
-$("q").addEventListener("input", render);
+$("closeApp").onclick = closeApp;
+$("reload").onclick = ()=>{ if(openId){ loading.classList.add("on"); frame.src = byId(openId).url; } };
+$("burger").onclick = ()=>document.body.classList.toggle("navon");
+$("scrim").onclick = ()=>document.body.classList.remove("navon");
+addEventListener("keydown", e=>{
+ if (e.key==="Escape"){ document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open")); document.body.classList.remove("navon"); }
+ if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); document.body.classList.add("navon"); $("q").focus(); }
+});
+$("q").addEventListener("input", renderTree);
+$("q").addEventListener("keydown", e=>{ if(e.key==="Enter"){ const b=document.querySelector("#tree .row"); if(b) openApp(b.dataset.app); } });
 
-function guard(){ if (!ready){ alertMsg("Sto ancora caricando le tue categorie, riprova tra un attimo."); return false; } return true; }
-function alertMsg(t){ setSync("off", t); }
+function guard(){ if (!ready){ setSync("off","Sto ancora caricando, riprova tra un attimo."); return false; } return true; }
 
-/* sposta */
+/* ---------- sposta / nascondi ---------- */
+function catOpts(sel){ return tops().map(c=>`<button data-to="${esc(c.id)}" class="${c.id===sel?"on":""}">${esc(c.name)}${c.id===sel?"<span>attuale</span>":""}</button>`+kids(c.id).map(k=>`<button data-to="${esc(k.id)}" class="sub ${k.id===sel?"on":""}">${esc(k.name)}${k.id===sel?"<span>attuale</span>":""}</button>`).join("")).join(""); }
 function openMove(id){
  if (!guard()) return;
- moving = id; const a = all().find(x=>x.id===id); const now = catOf(a);
- $("tMove").firstChild.textContent = "Sposta «"+a.name+"» ";
- $("mvOpts").innerHTML = S.cats.map(c=>`<button data-to="${esc(c.id)}" class="${c.id===now?"on":""}">${esc(c.name)}${c.id===now?"<span>attuale</span>":""}</button>`).join("");
- $("mvNew").value = "";
+ moving=id; const a=byId(id);
+ $("tMove").firstChild.textContent = "«"+a.name+"» ";
+ $("mvOpts").innerHTML = catOpts(catOf(a)); $("mvNew").value="";
  const custom = S.custom.some(x=>x.id===id);
- $("mvExtra").innerHTML = custom ? `<button class="danger" id="mvDel">Togli dal Nexus</button>` : "";
- if (custom) $("mvDel").onclick = ()=>{ S.custom = S.custom.filter(x=>x.id!==id); delete S.place[id]; save(); $("mMove").classList.remove("open"); };
+ $("mvExtra").innerHTML = `<button data-hide="${esc(id)}" data-close>Nascondi dal Nexus</button>` + (custom?`<button class="danger" id="mvDel">Togli dal Nexus</button>`:"");
+ if (custom) $("mvDel").onclick=()=>{ S.custom=S.custom.filter(x=>x.id!==id); delete S.place[id]; if(openId===id) closeApp(); save(); $("mMove").classList.remove("open"); };
  open("mMove");
 }
-$("mvNewBtn").onclick = ()=>{
- const n = $("mvNew").value.trim(); if (!n) return $("mvNew").focus();
- const c = findOrMakeCat(n); S.place[moving]=c; save(); $("mMove").classList.remove("open");
-};
-function findOrMakeCat(n){
+function findOrMakeCat(n, parent){
  const ex = S.cats.find(c=>c.name.toLowerCase()===n.toLowerCase()); if (ex) return ex.id;
- const c = {id:uid("cat"), name:n}; S.cats = [...S.cats, c]; return c.id;
+ const c = {id:uid("cat"), name:n, ...(parent?{parent}:{})}; S.cats=[...S.cats,c]; return c.id;
 }
+$("mvNewBtn").onclick = ()=>{ const n=$("mvNew").value.trim(); if(!n) return $("mvNew").focus(); S.place[moving]=findOrMakeCat(n); save(); $("mMove").classList.remove("open"); };
 
-/* aggiungi: chiede sempre la categoria */
+/* ---------- aggiungi: chiede sempre la categoria ---------- */
 $("addBtn").onclick = ()=>{
  if (!guard()) return;
- $("aCat").innerHTML = `<option value="" disabled selected>Scegli una categoria…</option>` + S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("") + `<option value="_new">➕ Nuova categoria…</option>`;
- $("aNewWrap").hidden = true; $("aMsg").textContent = "";
- open("mAdd"); $("aName").focus();
+ $("aCat").innerHTML = `<option value="" disabled selected>Scegli una categoria…</option>` + tops().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`+kids(c.id).map(k=>`<option value="${esc(k.id)}">   ${esc(c.name)} › ${esc(k.name)}</option>`).join("")).join("") + `<option value="_new">➕ Nuova categoria…</option>`;
+ $("aNewWrap").hidden=true; $("aMsg").textContent=""; open("mAdd"); $("aName").focus();
 };
 $("aCat").onchange = ()=>{ $("aNewWrap").hidden = $("aCat").value!=="_new"; if(!$("aNewWrap").hidden) $("aNew").focus(); };
 $("fAdd").addEventListener("submit", e=>{
  e.preventDefault();
  const name=$("aName").value.trim(), url=$("aUrl").value.trim(), desc=$("aDesc").value.trim(), ic=$("aIcon").value.trim(); let cat=$("aCat").value;
- if (!/^https:\/\//.test(url)) return $("aMsg").textContent = "Il link deve iniziare con https://";
- if (ic && !/^https:\/\//.test(ic)) return $("aMsg").textContent = "Il link dell'icona deve iniziare con https://";
- if (!cat) return $("aMsg").textContent = "Scegli in quale categoria metterla, o creane una nuova.";
+ if (!/^https:\/\//.test(url)) return $("aMsg").textContent="Il link deve iniziare con https://";
+ if (ic && !/^https:\/\//.test(ic)) return $("aMsg").textContent="Il link dell'icona deve iniziare con https://";
+ if (!cat) return $("aMsg").textContent="Scegli in quale categoria metterla, o creane una nuova.";
  if (cat==="_new"){ const n=$("aNew").value.trim(); if(!n) return $("aMsg").textContent="Dai un nome alla nuova categoria."; cat=findOrMakeCat(n); }
- const id = uid("app");
- S.custom = [...S.custom, {id,name,url,desc,icon:ic,c:COLORS[S.custom.length%COLORS.length]}];
- S.place[id] = cat; save();
+ const id=uid("app"); S.custom=[...S.custom,{id,name,url,desc,icon:ic}]; S.place[id]=cat; save();
  e.target.reset(); $("mAdd").classList.remove("open");
 });
 
-/* categorie */
+/* ---------- categorie e sottocategorie ---------- */
 function drawCats(){
- $("catList").innerHTML = S.cats.map((c,i)=>`<div class="catrow">
-  <input value="${esc(c.name)}" data-ren="${esc(c.id)}" aria-label="Nome categoria" maxlength="30">
-  <button data-up="${i}" aria-label="Sposta su" ${i?"":"disabled"}>↑</button>
-  <button class="danger" data-del="${esc(c.id)}" aria-label="Elimina ${esc(c.name)}">✕</button></div>`).join("");
+ const order = tops().flatMap(c=>[c,...kids(c.id)]);
+ $("catList").innerHTML = order.map(c=>{
+  const i=S.cats.indexOf(c), canParent = !kids(c.id).length;
+  const sel = canParent ? `<select data-par="${esc(c.id)}" aria-label="Dentro a"><option value="">Principale</option>${tops().filter(t=>t.id!==c.id).map(t=>`<option value="${esc(t.id)}" ${c.parent===t.id?"selected":""}>dentro ${esc(t.name)}</option>`).join("")}</select>` : `<select disabled><option>Principale</option></select>`;
+  return `<div class="catrow ${c.parent?"sub":""}"><input value="${esc(c.name)}" data-ren="${esc(c.id)}" aria-label="Nome categoria" maxlength="30">${sel}
+  <button data-up="${esc(c.id)}" aria-label="Sposta su">↑</button><button class="danger" data-del="${esc(c.id)}" aria-label="Elimina ${esc(c.name)}">✕</button></div>`; }).join("");
 }
 $("catsBtn").onclick = ()=>{ if(!guard()) return; drawCats(); open("mCats"); };
-$("catList").addEventListener("change", e=>{ const id=e.target.dataset.ren; if(!id) return; const n=e.target.value.trim(); if(!n) return drawCats(); S.cats=S.cats.map(c=>c.id===id?{...c,name:n}:c); save(); });
+$("catList").addEventListener("change", e=>{
+ const r=e.target.dataset.ren, p=e.target.dataset.par;
+ if (r){ const n=e.target.value.trim(); if(!n) return drawCats(); S.cats=S.cats.map(c=>c.id===r?{...c,name:n}:c); save(); }
+ if (p!==undefined){ const v=e.target.value; S.cats=S.cats.map(c=>c.id===p?(v?{id:c.id,name:c.name,parent:v}:{id:c.id,name:c.name}):c); save(); drawCats(); }
+});
 $("catList").addEventListener("click", e=>{
  const up=e.target.closest("[data-up]"), del=e.target.closest("[data-del]");
- if (up){ const i=+up.dataset.up, l=[...S.cats]; [l[i-1],l[i]]=[l[i],l[i-1]]; S.cats=l; save(); drawCats(); }
- if (del){
-  const id=del.dataset.del;
+ if (up){ const c=S.cats.find(x=>x.id===up.dataset.up); const sib=S.cats.filter(x=>(x.parent||"")===(c.parent||"")); const k=sib.indexOf(c); if(k>0){ const l=[...S.cats], a=l.indexOf(sib[k-1]), b=l.indexOf(c); [l[a],l[b]]=[l[b],l[a]]; S.cats=l; save(); drawCats(); } }
+ if (del){ const id=del.dataset.del;
   if (del.dataset.sure!=="1"){ del.dataset.sure="1"; del.textContent="Sicuro?"; del.style.width="auto"; del.style.padding="0 10px"; return; }
-  S.cats=S.cats.filter(c=>c.id!==id); save(); drawCats();
- }
+  S.cats=S.cats.filter(c=>c.id!==id).map(c=>c.parent===id?{id:c.id,name:c.name}:c); save(); drawCats(); }
 });
 $("cNewBtn").onclick = ()=>{ const n=$("cNew").value.trim(); if(!n) return $("cNew").focus(); findOrMakeCat(n); $("cNew").value=""; save(); drawCats(); };
 
-/* esporta / importa */
-$("xBtn").onclick = ()=>{ if(!guard()) return; $("xCode").value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); $("xMsg").textContent=""; open("mX"); };
+/* ---------- esporta / importa ---------- */
+$("xBtn").onclick = ()=>{ if(!guard()) return; $("xCode").value=btoa(unescape(encodeURIComponent(JSON.stringify(S)))); $("xMsg").textContent=""; open("mX"); };
 $("xCopy").onclick = ()=>{ $("xCode").select(); navigator.clipboard?.writeText($("xCode").value).then(()=>$("xMsg").textContent="Copiato.",()=>$("xMsg").textContent="Seleziona il testo e copialo a mano."); };
-$("xImp").onclick = ()=>{
- try{ const o = JSON.parse(decodeURIComponent(escape(atob($("xCode").value.trim())))); S = clean(o); save(); $("mX").classList.remove("open"); }
- catch(e){ $("xMsg").textContent = "Questo codice non è valido: ricopialo per intero."; }
-};
+$("xImp").onclick = ()=>{ try{ S=clean(JSON.parse(decodeURIComponent(escape(atob($("xCode").value.trim()))))); save(); $("mX").classList.remove("open"); }catch(e){ $("xMsg").textContent="Questo codice non è valido: ricopialo per intero."; } };
 
-/* novità: mostrate all'avvio quando la versione cambia */
-$("verBtn").textContent = "V." + VERSION;
+/* ---------- novità: mostrate all'avvio quando la versione cambia ---------- */
+$("verBtn").textContent = "V."+VERSION;
 $("log").innerHTML = CHANGELOG.map((r,i)=>`<div class="rel"><h3>V.${esc(r.v)}<span>${esc(r.d)}</span>${i===0?'<span class="new">nuova</span>':""}</h3><ul>${r.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 $("verBtn").onclick = ()=>open("mVer");
-if (local.get("seen","") !== VERSION){ $("tVer").firstChild.textContent = "Novità della V."+VERSION+" "; open("mVer"); local.set("seen",VERSION); }
+if (local.get("seen","")!==VERSION){ $("tVer").firstChild.textContent="Novità della V."+VERSION+" "; open("mVer"); local.set("seen",VERSION); }
+if (!local.get("first",0)) local.set("first", Date.now());
 
 /* firma GPverse */
-try{
- const k="GPverse", b=atob(SIG); let s=""; for(let i=0;i<b.length;i++) s+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));
- $("seal").textContent = s.startsWith("GPverse Nexus") && s.includes("firmato GPverse") ? "firma verificata ✓" : "firma non valida";
-}catch(e){ $("seal").textContent="firma non leggibile"; }
+try{ const k="GPverse", b=atob(SIG); let s=""; for(let i=0;i<b.length;i++) s+=String.fromCharCode(b.charCodeAt(i)^k.charCodeAt(i%k.length));
+ $("seal").textContent = s.startsWith("GPverse Nexus")&&s.includes("firmato GPverse") ? "firma verificata ✓" : "firma non valida"; }catch(e){ $("seal").textContent="firma non leggibile"; }
 
-/* ---------- avvio: prima i dati locali, poi la sincronizzazione ---------- */
+/* ---------- avvio ---------- */
 S = clean(local.get("state", S));
 render();
-
-const timer = setTimeout(()=>{ if(!synced){ ready=true; setSync("off","Sincronizzazione non disponibile: le modifiche restano su questo dispositivo."); } }, 10000);
+const h0 = decodeURIComponent(location.hash.slice(1)); if (h0 && byId(h0)) openApp(h0);
+const timer = setTimeout(()=>{ if(!synced){ ready=true; setSync("off","Le modifiche restano su questo dispositivo. Per portarle su un altro usa «Esporta»."); } }, 10000);
 (async()=>{
  try{
   db = self.claude?.use ? await self.claude.use("db") : null;
-  if (!db){ clearTimeout(timer); ready=true; setSync("off","Le modifiche restano su questo dispositivo. Per portarle su un altro usa «Esporta / Importa»."); return; }
+  if (!db){ clearTimeout(timer); ready=true; setSync("off","Le modifiche restano su questo dispositivo. Per portarle su un altro usa «Esporta»."); return; }
   ref = db.doc("nexus/stato");
   ref.onSnapshot(snap=>{
-   if (snap.metadata?.fromCache && !synced) { if (snap.exists){ S=clean(snap.data()); render(); } return; }
-   clearTimeout(timer);
-   const first = !synced; synced = true; ready = true;
-   if (snap.exists){ S = clean(snap.data()); local.set("state",S); render(); }
-   else if (first && JSON.stringify(S)!==JSON.stringify(clean({}))){ ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{}); }
+   if (snap.metadata?.fromCache && !synced){ if (snap.exists){ S=clean(snap.data()); render(); } return; }
+   clearTimeout(timer); const first=!synced; synced=true; ready=true;
+   if (snap.exists){ S=clean(snap.data()); local.set("state",S); render(); }
+   else if (first) ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{});
    setSync("ok");
   }, ()=>{ clearTimeout(timer); ready=true; setSync("off","Sincronizzazione non riuscita: le modifiche restano su questo dispositivo."); });
- }catch(e){ clearTimeout(timer); ready=true; setSync("off","Sincronizzazione non disponibile: le modifiche restano su questo dispositivo."); }
+ }catch(e){ clearTimeout(timer); ready=true; setSync("off","Le modifiche restano su questo dispositivo. Per portarle su un altro usa «Esporta»."); }
 })();
 
-/* ---------- installazione come app (GitHub Pages) ---------- */
-if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(()=>{});
-let deferred = null;
-addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferred = e; const b=$("inst"); b.style.display="inline-block"; b.textContent="Installa"; b.onclick=()=>{ deferred.prompt(); deferred.userChoice.finally(()=>{ b.style.display="none"; deferred=null; }); }; });
-
-/* ---------- app desktop di Claude: icona propria e tasto Installa ---------- */
-function drawIcon(){
- return new Promise(res=>{
-  const svg = document.querySelector(".brand svg").outerHTML.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" ');
-  const img = new Image();
-  img.onload = ()=>{ const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d"); x.drawImage(img,0,0,256,256); res(c.toDataURL("image/png")); };
-  img.onerror = ()=>res(null);
-  img.src = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
- });
-}
-(async()=>{
- try{
-  if (!self.claude?.use) return;
-  const d = await self.claude.use("desktop");
-  if (!d) return;
-  if (d.app?.dock){ const png = await drawIcon(); if (png) d.app.dock.setIcon(png).catch(()=>{}); return; }
-  const st = await d.install?.state();
-  if (st==="available" || (st==="installed" && d.install.open)){
-   const b=$("inst"); b.style.display="inline-block"; b.textContent = st==="installed" ? "Apri l'app" : "Installa come app";
-   b.onclick = ()=> (st==="installed" ? d.install.open() : d.install.request()).catch(()=>{});
-  }
- }catch(e){}
-})();
+/* ---------- installazione come app ---------- */
+if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); const b=$("inst"); b.hidden=false; b.onclick=()=>{ e.prompt(); e.userChoice.finally(()=>b.hidden=true); }; });
+(async()=>{ try{
+ if (!self.claude?.use) return;
+ const d = await self.claude.use("desktop"); if (!d) return;
+ if (d.app?.dock){ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"); c.width=c.height=256; c.getContext("2d").drawImage(img,0,0,256,256); d.app.dock.setIcon(c.toDataURL("image/png")).catch(()=>{}); }; img.src="icons/icon-512.png"; return; }
+ const st = await d.install?.state();
+ if (st==="available" || (st==="installed" && d.install.open)){ const b=$("inst"); b.hidden=false; b.textContent = st==="installed"?"Apri l'app":"Installa come app"; b.onclick=()=>(st==="installed"?d.install.open():d.install.request()).catch(()=>{}); }
+}catch(e){} })();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

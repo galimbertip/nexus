@@ -2,6 +2,16 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.2.0.0 — 20/12/2026
+- Nuova veste grafica, più pulita e professionale
+- Vista divisa: a sinistra l'albero di categorie, sottocategorie e app; a destra l'app aperta dentro il Nexus
+- Sul telefono il menù si apre con l'hamburger e l'app occupa tutto lo schermo
+- Sottocategorie: i Giochi sono divisi in Azione e corse, Strategia, GDR e avventura, Survival, Carte e puzzle, Gestionali e sport
+- Nuova sezione Consigli: doppioni, app incluse in altre, app complementari, app poco usate e categorie da riordinare
+- «Chiedi a Claude» per un'analisi più profonda del catalogo, con la tua chiave API
+- Puoi nascondere un'app senza perderla: torna visibile dalla Home
+- Ricerca veloce con Ctrl+K; ogni app ha un suo indirizzo (#nome) da salvare nei preferiti
+
 ## V.1.3.0 — 20/12/2026
 - Il Nexus prende il posto di Arcade: tutti i giochi sono ora direttamente nei Giochi
 - Aggiunti Micro Rush, Nailcap, Saint Seiya: Sacro Imperio, D&D Alone, Ombra & Corona, Mare Alto, RIFTFALL, Masters of Eternia TCG e Gorilla 2026
