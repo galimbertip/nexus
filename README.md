@@ -2,7 +2,7 @@
 
 Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e telefono, da cui si aprono tutte le altre, divise in categorie.
 
-**Versione attuale:** V.2.0.0 · App online: https://galimbertip.github.io/nexus/
+**Versione attuale:** V.2.1.0 · App online: https://galimbertip.github.io/nexus/
 
 > GPverse — Nexus — firmata GPverse
 

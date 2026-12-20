@@ -2,7 +2,7 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.2.0.0
+   Un'app GPverse · firmata GPverse · V.2.1.0
    (c) GPverse. Tutti i diritti riservati.
    Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFVcQw==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
@@ -15,7 +15,7 @@
 <title>GPverse Nexus</title>
 <meta name="claude:search" content="GPverse Nexus è il raccoglitore di tutte le app e i giochi GPverse: a sinistra l'albero di categorie, sottocategorie e app, a destra l'app aperta dentro la finestra. Sul telefono il menù si apre con l'hamburger. Ha una sezione Consigli che segnala doppioni, app complementari e app poco usate. Look scuro professionale, simile a un launcher o a un IDE con barra laterale.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.2.0.0">
+<meta name="generator" content="GPverse Nexus V.2.1.0">
 <meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -276,9 +276,13 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 
 <script>
 {
-const VERSION = "2.0.0";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFVcQw==";
+const VERSION = "2.1.0";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFRcQw==";
 const CHANGELOG = [
+ {v:"2.1.0", d:"20/12/2026", items:[
+  "Nuova app Sipario nel Teatro: copione di regia, prova a voci e pianta del palco in un'app sola, divisa per ruoli",
+  "Sipario prende il posto di AiutoRegistApp, Palcoscenico e Stage Planner, che escono dal Nexus"
+ ]},
  {v:"2.0.0", d:"20/12/2026", items:[
   "Nuova veste grafica, più pulita e professionale",
   "Vista divisa: a sinistra l'albero di categorie, sottocategorie e app; a destra l'app aperta dentro il Nexus",
@@ -322,7 +326,7 @@ const CHANGELOG = [
 ];
 
 /* ---------- catalogo ---------- */
-const HAS_ICON = ["aiutoregista","benzina","cucina","dazero","engine","eternia","festalive","fitmind","galleggi","gorilla","nailcap","notes","novanta","ombra","onair","palcoscenico","riftfall","salvadanaio"];
+const HAS_ICON = ["sipario","benzina","cucina","dazero","engine","eternia","festalive","fitmind","galleggi","gorilla","nailcap","notes","novanta","ombra","onair","riftfall","salvadanaio"];
 const DEF_ICON = "icons/apps/gpverse.webp";
 const G = "https://galimbertip.github.io/";
 const APPS = [
@@ -337,9 +341,7 @@ const APPS = [
  {id:"gorilla",name:"Gorilla 2026",cat:"g-strategia",url:G+"Gorilla2026/",desc:"Duello di banane tra i grattacieli con lo spirito di Worms."},
  {id:"novanta",name:"Novanta",cat:"g-gestionali",url:G+"GPcalcio/",desc:"Una vita intera nel calcio, dai Piccoli Amici alla Serie A."},
  {id:"dazero",name:"DaZero",cat:"g-gestionali",url:G+"DaZero/",desc:"Crea la tua azienda da zero nella città di Vallerossa e falla crescere."},
- {id:"aiutoregista",name:"AiutoRegistApp",cat:"teatro",url:G+"AiutoRegistApp/",desc:"Il copione di regia: prove, decisioni e copioni per gli attori."},
- {id:"stageplanner",name:"Stage Planner",cat:"teatro",url:G+"stageplanner/",desc:"Planimetrie teatrali e gestione degli oggetti di scena."},
- {id:"palcoscenico",name:"Palcoscenico",cat:"teatro",url:G+"Palcoscenico/",desc:"Lettore teatrale: legge le battute ad alta voce per provare la parte."},
+ {id:"sipario",name:"Sipario",cat:"teatro",url:G+"SIpario-/",desc:"Il teatro in un'app: copione di regia, prova a voci e pianta del palco, divisa per ruoli."},
  {id:"festalive",name:"FestaLive",cat:"musica",url:G+"FestaLive/",desc:"Console DJ a due piatti e karaoke per animare le feste."},
  {id:"discoremix",name:"Discoremix",cat:"musica",url:G+"discoremix/",desc:"Remix da discoteca nel browser e Suno Lab per i prompt."},
  {id:"studio",name:"GPverse Studio",cat:"video",url:G+"Studio/",desc:"Video per YouTube, Shorts e Reels da foto, video e musica, con sottotitoli automatici."},
@@ -368,8 +370,7 @@ const TAGS = {
  dndalone:["gioco","gdr","ai claude"], ombra:["gioco","strategia","3d"], marealto:["gioco","survival","open world"],
  riftfall:["gioco","azione","gestione relazioni"], eternia:["gioco","carte"], gorilla:["gioco","strategia","arcade"],
  novanta:["gioco","calcio","gestionale","carriera"], dazero:["gioco","gestionale","azienda","open world"],
- aiutoregista:["teatro","copione","prove","attori","locandina"], stageplanner:["teatro","planimetria","oggetti di scena","scene","pdf"],
- palcoscenico:["teatro","copione","voce","prove","attori"],
+ sipario:["teatro","copione","prove","attori","voce","planimetria","locandina"],
  festalive:["audio","musica","dj","mixer","feste","karaoke"], discoremix:["audio","musica","remix","bpm","esporta audio"],
  studio:["video","youtube","sottotitoli whisper","montaggio","microfono","esporta video"],
  onair:["audio","podcast","microfono","teleprompter","mixer","esporta video","youtube"],
@@ -383,9 +384,6 @@ const KB = [
  {id:"benzina-in-galleggi", kind:"incluso", apps:["benzina","galleggi"], title:"BenzinApp è già dentro GalleggiApp",
   why:"I prezzi dei carburanti ora li mostra GalleggiApp, aggiornati ogni mattina dal PC di casa. Tenerle entrambe vuol dire due posti per la stessa cosa.",
   idea:"Nascondi BenzinApp dal Nexus e, se non ti serve più, archivia il repo.", act:{hide:"benzina"}},
- {id:"suite-teatro", kind:"complementari", apps:["aiutoregista","stageplanner","palcoscenico"], title:"Teatro: tre app che fanno pezzi dello stesso lavoro",
-  why:"AiutoRegistApp tiene il copione di regia e le decisioni delle prove, Stage Planner disegna le scene e gli oggetti, Palcoscenico legge le battute per provare. Il copione oggi vive in due posti diversi.",
-  idea:"Farle parlare: Palcoscenico che legge il copione direttamente da AiutoRegistApp, e le scene di Stage Planner collegate alle scene del copione. Oppure una suite unica con tre schede.", act:{group:"teatro"}},
  {id:"audio-video", kind:"complementari", apps:["onair","studio"], title:"OnAir registra, Studio monta",
   why:"OnAir registra podcast ed esporta video per YouTube; Studio monta video per YouTube con sottotitoli. Fanno due tappe dello stesso percorso.",
   idea:"Un pulsante «Manda a Studio» in OnAir, così la registrazione passa al montaggio senza scaricare e ricaricare file."},
