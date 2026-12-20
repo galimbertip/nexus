@@ -2,7 +2,7 @@
 
 Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e telefono, da cui si aprono tutte le altre, divise in categorie.
 
-**Versione attuale:** V.1.1.0 · App online: https://galimbertip.github.io/nexus/
+**Versione attuale:** V.1.2.0 · App online: https://galimbertip.github.io/nexus/
 
 > GPverse — Nexus — firmata GPverse
 
@@ -33,7 +33,7 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
 
 In `index.html`:
 
-1. aggiungi una voce nell'array `APPS` (`id`, `name`, `ab` sigla di 2 lettere, `c` colore, `cat` categoria, `url`, `desc`);
+1. aggiungi una voce nell'array `APPS` (`id`, `name`, `c` colore, `cat` categoria, `url`, `desc`) e la sua icona in `ICON_OF` (una chiave di `ICONS`, oppure un nuovo disegno SVG 24×24 in `ICONS`);
 2. se serve una nuova categoria, aggiungila in `DEF_CATS`;
 3. alza `VERSION`, aggiungi la voce in `CHANGELOG` e in [CHANGELOG.md](CHANGELOG.md);
 4. alza il nome `CACHE` in `sw.js` con la stessa versione.

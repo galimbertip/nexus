@@ -2,6 +2,11 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.1.2.0 — 20/12/2026
+- Icone disegnate al posto delle iniziali: ogni app ha il suo simbolo
+- Quando aggiungi un'app scegli anche la sua icona
+- Icone vettoriali dentro l'app: niente immagini da scaricare, restano leggere e vanno anche offline
+
 ## V.1.1.0 — 20/12/2026
 - Il Nexus vive su GitHub Pages: si installa come app su PC e telefono e funziona anche offline
 - Aggiunte tutte le app dai repository: 19 in tutto

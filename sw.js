@@ -1,6 +1,6 @@
-/* GPverse Nexus — service worker · V.1.1.0
+/* GPverse Nexus — service worker · V.1.2.0
    Alza il nome CACHE a ogni nuova versione, insieme a VERSION in index.html. */
-const CACHE = "gpverse-nexus-1.1.0";
+const CACHE = "gpverse-nexus-1.2.0";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
