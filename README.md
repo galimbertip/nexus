@@ -1,0 +1,49 @@
+# GPverse Nexus
+
+Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e telefono, da cui si aprono tutte le altre, divise in categorie.
+
+**Versione attuale:** V.1.1.0 · App online: https://galimbertip.github.io/nexus/
+
+> GPverse — Nexus — firmata GPverse
+
+## Cosa fa
+
+- Mostra tutte le app GPverse divise per categoria (Giochi, Teatro, Musica e feste, Video e creatività, Strumenti, Casa e benessere, Altro)
+- Ricerca per nome e descrizione
+- Ogni app si sposta di categoria dal tasto **⋯**
+- **Categorie**: crea, rinomina, riordina, elimina (le app di una categoria eliminata vanno in «Senza categoria»)
+- **+ Aggiungi app**: nome, link, descrizione e — sempre — la categoria, esistente o nuova
+- **Esporta / Importa**: porta categorie e app aggiunte da un dispositivo all'altro con un codice da copiare
+- All'avvio, se la versione è cambiata, mostra le novità
+- Leggera: nessuna libreria, icone in CSS, le app non vengono caricate dentro il Nexus ma aperte nella loro pagina
+
+I giochi stanno in **GPverse Arcade**, che nel Nexus compare come una sola app.
+
+## Installare
+
+- **PC (Chrome / Edge):** apri il link e premi **Installa** in alto, oppure l'icona di installazione nella barra degli indirizzi.
+- **Android:** apri il link in Chrome → menu ⋮ → *Installa app*.
+- **iPhone / iPad:** apri il link in Safari → Condividi → *Aggiungi alla schermata Home*.
+
+## Pubblicare su GitHub Pages
+
+Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
+
+## Aggiungere un'app al catalogo
+
+In `index.html`:
+
+1. aggiungi una voce nell'array `APPS` (`id`, `name`, `ab` sigla di 2 lettere, `c` colore, `cat` categoria, `url`, `desc`);
+2. se serve una nuova categoria, aggiungila in `DEF_CATS`;
+3. alza `VERSION`, aggiungi la voce in `CHANGELOG` e in [CHANGELOG.md](CHANGELOG.md);
+4. alza il nome `CACHE` in `sw.js` con la stessa versione.
+
+## Struttura
+
+```
+index.html            app (pagina, catalogo, categorie, cronologia versioni)
+manifest.webmanifest  dati per l'installazione come app
+sw.js                 service worker (funzionamento offline)
+icons/                icone dell'app
+CHANGELOG.md          cronologia versioni
+```
