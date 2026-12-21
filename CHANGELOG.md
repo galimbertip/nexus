@@ -2,6 +2,13 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.2.3.0 — 21/12/2026
+- Block notes per ogni app: idee, suggerimenti e bug, dal tasto Note in alto mentre usi l'app
+- Nuova sezione Note con tutte le note di tutte le app, divise per app
+- «Copia per Claude»: un unico testo pronto da incollare in chat con tutte le note aperte, poi le segni come consegnate
+- Sincronizzazione delle note su tutti i dispositivi tramite il repo privato nexus-dati su GitHub
+- Si possono annotare anche cose sul Nexus stesso
+
 ## V.2.2.0 — 20/12/2026
 - La barra di sinistra si raccoglie in una striscia di sole icone (tasto in alto a sinistra), e il Nexus se lo ricorda
 - Schermo intero per l'app aperta: tasto in alto a destra; Esc o il tasto in alto per tornare

@@ -2,9 +2,9 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.2.2.0
+   Un'app GPverse · firmata GPverse · V.2.3.0
    (c) GPverse. Tutti i diritti riservati.
-   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFdcQw==
+   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFZcQw==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
   ============================================================
 -->
@@ -15,7 +15,7 @@
 <title>GPverse Nexus</title>
 <meta name="claude:search" content="GPverse Nexus è il raccoglitore di tutte le app e i giochi GPverse: a sinistra l'albero di categorie, sottocategorie e app, a destra l'app aperta dentro la finestra. Sul telefono il menù si apre con l'hamburger. Ha una sezione Consigli che segnala doppioni, app complementari e app poco usate. Look scuro professionale, simile a un launcher o a un IDE con barra laterale.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.2.2.0">
+<meta name="generator" content="GPverse Nexus V.2.3.0">
 <meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -96,6 +96,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
  <nav class="nav" id="nav">
   <button class="tab" data-view="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
   <button class="tab" data-view="tips"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Consigli<i id="tipN" hidden></i></button>
+  <button class="tab" data-view="notes"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 11h8M8 15h8M8 19h5"/></svg>Note<i id="noteN" hidden style="background:var(--yel);color:#1a1300"></i></button>
   <div class="sep"></div>
   <ul id="tree"></ul>
  </nav>
@@ -135,10 +136,40 @@ body.focus .fsx{display:grid}
 .bar .ic{width:26px;height:26px}
 .bar .t{display:flex;flex-direction:column;line-height:1.2}
 .bar .t b{font-weight:600}.bar .t small{color:var(--dim);font-size:12px}
-.bar .acts{margin-left:auto;display:flex;gap:4px}
+.bar .t{margin-right:auto}
+.bar .acts{display:flex;gap:4px}
 .bar .acts button,.bar .acts a{width:36px;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:8px;min-height:36px}
 .bar .acts button:hover,.bar .acts a:hover{background:var(--hover);color:var(--ink)}
 .stage{flex:1;position:relative;overflow:auto}
+.nbtn{position:relative;width:auto!important;padding:0 10px!important;gap:6px;display:flex!important;align-items:center;font-size:13px;font-weight:500}
+.nbtn i{font-style:normal;font-size:11px;background:var(--yel);color:#1a1300;border-radius:999px;padding:0 6px;line-height:17px;font-weight:600}
+.np{position:absolute;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--side);border-left:1px solid var(--line);z-index:5;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
+.np header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.np header b{font-weight:600}.np header button{margin-left:auto;width:32px;padding:0;min-height:32px}
+.np .body{flex:1;overflow:auto;padding:14px}
+.kinds{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.kinds button{min-height:30px;font-size:13px;border-radius:999px;padding:0 12px}
+.kinds button[aria-pressed=true]{background:var(--kc);border-color:var(--kc);color:#0b0d12;font-weight:600}
+.ncomp textarea{width:100%;min-height:84px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:15px/1.45 Inter,system-ui,sans-serif;resize:vertical}
+.ncomp select{width:100%;min-height:36px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 8px;margin-bottom:8px;font-size:15px}
+.ncomp .rowb{margin-top:8px}
+.note{border:1px solid var(--line);border-left:3px solid var(--kc);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--panel)}
+.note.done{opacity:.55}.note.done p{text-decoration:line-through}
+.note .nk{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--kc)}
+.note p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note small{color:var(--dim);font-size:12px}
+.note .nb{display:flex;gap:6px;margin-top:6px}.note .nb button{min-height:28px;font-size:12px;padding:0 10px}
+.k-bug{--kc:#f87171}.k-idea{--kc:#22d3ee}.k-sugg{--kc:#fbbf24}
+.nsync{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;margin-bottom:18px}
+.nsync p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.nsync .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nsync input{flex:1;min-width:180px;height:36px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px}
+.nsync ol{margin:8px 0 0 18px;padding:0;color:var(--mut);font-size:14px}
+.nst b{color:var(--grn)}.nst b.off{color:var(--yel)}.nst b.err{color:var(--red)}
+.nbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.nbar .pri{background:var(--acc);border-color:var(--acc);color:#05202a;font-weight:600}
+.ngrp h3{font-size:15px;margin:18px 0 2px;display:flex;align-items:center;gap:8px}
+.ngrp h3 .ic{width:22px;height:22px;border-radius:6px}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:none}
 .loading{position:absolute;inset:0;display:none;place-items:center;color:var(--mut);background:var(--bg)}
 .loading.on{display:grid}
@@ -169,6 +200,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
   <button class="burger" id="burger" aria-label="Apri o raccogli il menù" title="Raccogli / apri il menù"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <span class="ic" id="barIc" hidden></span>
   <div class="t"><b id="barT">Home</b><small id="barS">GPverse Nexus</small></div>
+  <button class="nbtn" id="notesBtn" title="Block notes: idee, suggerimenti e bug" style="min-height:36px;border:0;background:none;color:var(--mut);border-radius:8px"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 11h8M8 15h5"/></svg>Note<i id="nbN" hidden></i></button>
   <div class="acts" id="acts" hidden>
    <button id="reload" aria-label="Ricarica l'app" title="Ricarica"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
    <a id="extA" href="#" target="_blank" rel="noopener" aria-label="Apri in una finestra a parte" title="Apri a parte"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
@@ -179,6 +211,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
  <div class="stage" id="stage">
   <div id="view"></div>
   <iframe id="frame" title="App" allow="autoplay; camera; microphone; clipboard-read; clipboard-write; fullscreen; display-capture; geolocation; screen-wake-lock; web-share" allowfullscreen></iframe>
+  <section class="np" id="np" hidden aria-label="Block notes"><header><b id="npT">Note</b><button id="npX" aria-label="Chiudi le note">✕</button></header><div class="body" id="npB"></div></section>
   <div class="loading" id="loading"><div><div class="spin"></div>Apro l'app…</div></div>
  </div>
 </main>
@@ -299,9 +332,16 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 
 <script>
 {
-const VERSION = "2.2.0";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFdcQw==";
+const VERSION = "2.3.0";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFZcQw==";
 const CHANGELOG = [
+ {v:"2.3.0", d:"21/12/2026", items:[
+  "Block notes per ogni app: idee, suggerimenti e bug, dal tasto Note in alto mentre usi l'app",
+  "Nuova sezione Note con tutte le note di tutte le app, divise per app",
+  "«Copia per Claude»: un unico testo pronto da incollare in chat con tutte le note aperte, poi le segni come consegnate",
+  "Sincronizzazione delle note su tutti i dispositivi tramite il tuo repo privato nexus-dati su GitHub",
+  "Si possono annotare anche cose sul Nexus stesso"
+ ]},
  {v:"2.2.0", d:"20/12/2026", items:[
   "La barra di sinistra si raccoglie in una striscia di sole icone (tasto in alto a sinistra), e il Nexus se lo ricorda",
   "Schermo intero per l'app aperta: tasto in alto a destra; Esc o il tasto in alto per tornare",
@@ -586,7 +626,7 @@ function openApp(id){
  const a = byId(id); if (!a) return;
  openId = id; document.body.classList.remove("navon");
  const u=local.get("uses",{}); u[id]={n:(u[id]?.n||0)+1,t:Date.now()}; local.set("uses",u);
- markSeen(a);
+ markSeen(a); nCounts(); renderPanel();
  const r=local.get("recent",[]).filter(x=>x!==id); r.unshift(id); local.set("recent",r.slice(0,8));
  $("barIc").hidden=false; $("barIc").innerHTML=icon(a); $("barT").textContent=a.name; $("barS").textContent=pathOf(a);
  $("acts").hidden=false; $("extA").href=a.url;
@@ -609,10 +649,114 @@ function closeApp(){
 }
 function show(v){
  view=v; if (openId) { openId=null; frame.style.display="none"; frame.removeAttribute("src"); delete frame.dataset.id; $("acts").hidden=true; $("barIc").hidden=true; try{history.replaceState(null,"",location.pathname)}catch(e){} }
- $("barT").textContent = v==="tips" ? "Consigli" : "Home"; $("barS").textContent="GPverse Nexus";
- v==="tips" ? renderTips() : renderHome(); document.body.classList.remove("navon"); $("stage").scrollTop=0; renderTree();
+ $("barT").textContent = v==="tips" ? "Consigli" : v==="notes" ? "Note" : "Home"; $("barS").textContent="GPverse Nexus";
+ if (v==="notes") $("np").hidden=true;
+ v==="tips" ? renderTips() : v==="notes" ? renderNotes() : renderHome(); nCounts(); renderPanel(); document.body.classList.remove("navon"); $("stage").scrollTop=0; renderTree();
 }
-function render(){ renderTree(); const n=tips().filter(t=>!t.fixed).length; $("tipN").hidden=!n; $("tipN").textContent=n; if(!openId) (view==="tips"?renderTips:renderHome)(); }
+/* ---------- block notes: idee, suggerimenti e bug per ogni app ---------- */
+const NK = {bug:"Bug", idea:"Idea", sugg:"Suggerimento"};
+const NEXUS = {id:"nexus", name:"GPverse Nexus", url:G+"nexus/", repo:"nexus"};
+const appOrNexus = id => id==="nexus" ? NEXUS : byId(id);
+const okNote = n => n && typeof n.id==="string" && typeof n.app==="string" && typeof n.t==="string" && NK[n.k] && typeof n.c==="number";
+let N = local.get("notes",[]).filter(okNote), nKind = "bug", nFilter = "open";
+const live = () => N.filter(n=>!n.deleted);
+const openNotes = app => live().filter(n=>!n.done && (!app || n.app===app));
+const dt = ms => new Date(ms).toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+function noteHtml(n){
+ return `<div class="note k-${n.k} ${n.done?"done":""}"><span class="nk">${NK[n.k]}</span><p>${esc(n.t)}</p><small>${dt(n.c)}${n.sent?" · consegnata a Claude il "+dt(n.sent):""}</small>
+  <div class="nb"><button data-ndone="${esc(n.id)}">${n.done?"Riapri":"Fatta ✓"}</button><button class="danger" data-ndel="${esc(n.id)}">Elimina</button></div></div>`;
+}
+function composer(app){
+ const sel = app ? "" : `<select id="nApp" aria-label="App">${[NEXUS,...all()].map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")}</select>`;
+ return `<div class="ncomp">${sel}<div class="kinds">${Object.entries(NK).map(([k,l])=>`<button class="k-${k}" data-nkind="${k}" aria-pressed="${k===nKind}">${l}</button>`).join("")}</div>
+  <textarea id="nTxt" placeholder="Cosa hai notato? (Ctrl+Invio per salvare)" aria-label="Testo della nota"></textarea>
+  <div class="rowb"><button class="pri" data-nsave="${esc(app||"")}">Salva nota</button></div></div>`;
+}
+function renderPanel(){
+ if ($("np").hidden) return;
+ const app = openId || "nexus", a = appOrNexus(app);
+ $("npT").textContent = "Note su "+a.name;
+ const mine = live().filter(n=>n.app===app).sort((x,y)=>(x.done-y.done)||(y.c-x.c));
+ $("npB").innerHTML = composer(app) + (mine.length ? mine.map(noteHtml).join("") : `<p class="hint" style="margin-top:14px">Ancora nessuna nota su ${esc(a.name)}.</p>`) + `<p class="hint" style="margin-top:14px">${nStateTxt()}</p>`;
+}
+function claudeText(list){
+ const by = {}; list.forEach(n=>(by[n.app]=by[n.app]||[]).push(n));
+ let s = `# Note GPverse da lavorare — ${new Date().toLocaleDateString("it-IT")}\n\nCiao Claude, queste sono le note che ho raccolto usando le mie app GPverse. Per ogni app: sistema i bug, valuta idee e suggerimenti e dimmi cosa conviene fare. Ricorda le regole GPverse (tema GPverse, firma, versione V.major.minor.patch con novità all'avvio, app leggere).\n`;
+ for (const [id,ns] of Object.entries(by)){
+  const a = appOrNexus(id) || {name:id,url:""}; const r = a.repo || (String(a.url).startsWith(G) ? String(a.url).slice(G.length).split("/")[0] : "");
+  s += `\n## ${a.name}${r?` — repo github.com/galimbertip/${r}`:""}${a.url?`\nApp: ${a.url}`:""}\n`;
+  for (const k of ["bug","sugg","idea"]) ns.filter(n=>n.k===k).forEach(n=>{ s += `- [${NK[k].toUpperCase()}] ${n.t.replace(/\n+/g," ")} (${dt(n.c)})\n`; });
+ }
+ return s;
+}
+function renderNotes(){
+ const tok = !!local.get("ghTok",""), repo = local.get("nRepo","galimbertip/nexus-dati");
+ const toSend = openNotes().filter(n=>!n.sent);
+ const list = live().filter(n=> nFilter==="all" || (!n.done)).sort((x,y)=>y.c-x.c);
+ const by = {}; list.forEach(n=>(by[n.app]=by[n.app]||[]).push(n));
+ $("view").innerHTML = `<div class="page"><h1>Note</h1><p class="lead">Idee, suggerimenti e bug che trovi usando le app. Quando hai crediti, «Copia per Claude» e incolla tutto in chat in una volta sola.</p>
+ <div class="nsync"><b>Sincronizzazione su tutti i dispositivi</b> <span class="nst">${nStateTxt()}</span>
+ ${canFrame ? (tok ? `<p>Le note stanno nel file note.json del repo privato <b>${esc(repo)}</b>.</p><div class="r"><button data-nsync>Sincronizza ora</button><button class="danger" data-nunlink>Scollega questo dispositivo</button></div>`
+  : `<p>Le note sono salvate solo su questo dispositivo. Per averle ovunque, una volta sola per dispositivo:</p>
+  <ol><li>Su GitHub crea un repo <b>privato</b> chiamato <b>nexus-dati</b> (anche vuoto).</li><li>Crea un token: Settings → Developer settings → Fine-grained tokens → accesso <i>solo</i> a nexus-dati, permesso <i>Contents: Read and write</i>.</li><li>Incollalo qui sotto. Resta solo su questo dispositivo.</li></ol>
+  <div class="r"><input id="nRepo" value="${esc(repo)}" aria-label="Repo delle note" autocomplete="off"><input id="ghTok" type="password" placeholder="Token GitHub (github_pat_…)" autocomplete="off" aria-label="Token GitHub"><button class="pri" data-nlink>Collega</button></div>`)
+  : `<p>Qui le note si sincronizzano tra i dispositivi da cui apri il Nexus su Claude. Le note della versione su GitHub Pages stanno nel repo nexus-dati.</p>`}</div>
+ ${composer("")}
+ <div class="nbar"><button class="pri" data-ncopy ${toSend.length?"":"disabled"}>Copia per Claude (${toSend.length})</button>${canFrame?`<button data-ndl ${toSend.length?"":"disabled"}>Scarica .md</button>`:""}<button data-nsent ${toSend.length?"":"disabled"}>Segna come consegnate</button>
+  <span style="margin-left:auto"></span><button data-nfilter="${nFilter==="all"?"open":"all"}">${nFilter==="all"?"Solo aperte":"Mostra anche le fatte"}</button></div>
+ <p class="msg" id="nMsg"></p>
+ ${Object.entries(by).map(([id,ns])=>{ const a=appOrNexus(id)||{id,name:id}; return `<div class="ngrp"><h3><span class="ic">${a.id==="nexus"?'<img src="icons/icon.svg" alt="">':icon(a)}</span>${esc(a.name)} <i style="font-style:normal;color:var(--dim);font-weight:500">${ns.length}</i></h3>${ns.map(noteHtml).join("")}</div>`; }).join("") || `<p class="lead" style="margin-top:18px">Nessuna nota ${nFilter==="all"?"":"aperta "}per ora.</p>`}</div>`;
+}
+function nCounts(){ const n=openNotes().length; $("noteN").hidden=!n; $("noteN").textContent=n; const m=openNotes(openId||"nexus").length; $("nbN").hidden=!m; $("nbN").textContent=m; }
+function nChanged(){ local.set("notes",N); nCounts(); renderPanel(); if(!openId&&view==="notes") renderNotes(); nSoon(); }
+function addNote(app){
+ const t = $("nTxt").value.trim(); if (!t) return $("nTxt").focus();
+ const a = app || $("nApp")?.value || "nexus", now = Date.now();
+ N.push({id:uid("n"), app:a, k:nKind, t, c:now, u:now}); $("nTxt").value=""; nChanged();
+}
+const touch = (id,f) => { N = N.map(n=>n.id===id?{...f(n),u:Date.now()}:n); nChanged(); };
+
+/* sincronizzazione: GitHub (repo privato) sulla versione Pages, database di Claude sulla versione Claude */
+let nState = "local", nErr = "", nTimer = null, nBusy = false, nAgain = false, nDoc = null;
+function nStateTxt(){ return nState==="ok" ? "<b>●</b> Sincronizzate" : nState==="sync" ? '<b class="off">●</b> Sincronizzo…' : nState==="err" ? '<b class="err">●</b> Non sincronizzate: '+esc(nErr) : '<b class="off">●</b> Solo su questo dispositivo'; }
+function setNs(s,e){ nState=s; nErr=e||""; document.querySelectorAll(".nst").forEach(x=>x.innerHTML=nStateTxt()); if(!openId&&view==="notes"&&s!=="sync") renderNotes(); renderPanel(); }
+const mergeN = (a,b) => { const m=new Map(); for (const n of [...a,...b]) { if(!okNote(n)) continue; const o=m.get(n.id); if(!o || (n.u||0)>(o.u||0)) m.set(n.id,n); } return [...m.values()].sort((x,y)=>x.c-y.c); };
+const enc = s => btoa(unescape(encodeURIComponent(s))), dec = s => decodeURIComponent(escape(atob(String(s).replace(/\s/g,""))));
+function nSoon(){ clearTimeout(nTimer); nTimer = setTimeout(nSync, 1500); }
+async function gh(method, body){
+ const repo = local.get("nRepo","galimbertip/nexus-dati");
+ return fetch(`https://api.github.com/repos/${repo.split("/").map(encodeURIComponent).join("/")}/contents/note.json`, {method, cache:"no-store",
+  headers:{Authorization:"Bearer "+local.get("ghTok",""), Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", ...(body?{"Content-Type":"application/json"}:{})},
+  body: body ? JSON.stringify(body) : undefined});
+}
+async function nSync(){
+ if (nDoc){ try{ await nDoc.set({notes:JSON.parse(JSON.stringify(N))}); setNs("ok"); }catch(e){ setNs("err","database non raggiungibile"); } return; }
+ if (!canFrame || !local.get("ghTok","")) return setNs("local");
+ if (nBusy){ nAgain=true; return; } nBusy=true; setNs("sync");
+ try{
+  for (let i=0;i<3;i++){
+   const r = await gh("GET"); let sha, remote=[];
+   if (r.status===200){ const j=await r.json(); sha=j.sha; try{ remote=JSON.parse(dec(j.content)).notes||[]; }catch(e){ remote=[]; } }
+   else if (r.status===401 || r.status===403) throw new Error("token non valido o senza permesso Contents");
+   else if (r.status!==404) throw new Error("GitHub risponde "+r.status);
+   const merged = mergeN(remote, N);
+   N = merged; local.set("notes",N);
+   if (sha && JSON.stringify(merged)===JSON.stringify(mergeN(remote,[]))) break;
+   const p = await gh("PUT",{message:"Note dal Nexus", content:enc(JSON.stringify({v:1,notes:N},null,1)), ...(sha?{sha}:{})});
+   if (p.ok) break;
+   if (p.status===409 || p.status===422) continue;
+   if (p.status===404) throw new Error("repo non trovato: crealo su GitHub");
+   if (p.status===401 || p.status===403) throw new Error("token non valido o senza permesso Contents");
+   throw new Error("GitHub risponde "+p.status);
+  }
+  setNs("ok");
+ }catch(e){ setNs("err", e.message||"errore di rete"); }
+ finally{ nBusy=false; nCounts(); renderPanel(); if(!openId&&view==="notes") renderNotes(); if(nAgain){ nAgain=false; nSync(); } }
+}
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState==="visible") nSync(); });
+setInterval(()=>{ if(document.visibilityState==="visible") nSync(); }, 5*60e3);
+
+function render(){ nCounts(); renderTree(); const n=tips().filter(t=>!t.fixed).length; $("tipN").hidden=!n; $("tipN").textContent=n; if(!openId) (view==="tips"?renderTips:view==="notes"?renderNotes:renderHome)(); }
 
 /* ---------- clic ---------- */
 const open = id => $(id).classList.add("open");
@@ -632,9 +776,23 @@ document.addEventListener("click", e=>{
  if (t.closest("[data-seenall]")){ all().forEach(markSeen); render(); return; }
  if (t.closest("[data-undismiss]")){ S.dismissed=[]; save(); return; }
  if (t.id==="aiGo") return askClaude();
+ const nk = t.closest("[data-nkind]"); if (nk){ nKind=nk.dataset.nkind; document.querySelectorAll("[data-nkind]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.nkind===nKind)); return; }
+ const ns = t.closest("[data-nsave]"); if (ns) return addNote(ns.dataset.nsave);
+ const nd = t.closest("[data-ndone]"); if (nd) return touch(nd.dataset.ndone, n=>({...n, done:!n.done}));
+ const nx = t.closest("[data-ndel]"); if (nx){ if (nx.dataset.sure!=="1"){ nx.dataset.sure="1"; nx.textContent="Sicuro?"; return; } return touch(nx.dataset.ndel, n=>({...n, deleted:true, t:""})); }
+ if (t.closest("[data-nfilter]")){ nFilter=t.closest("[data-nfilter]").dataset.nfilter; renderNotes(); return; }
+ if (t.closest("[data-ncopy]")){ const txt=claudeText(openNotes().filter(n=>!n.sent)); navigator.clipboard?.writeText(txt).then(()=>$("nMsg").textContent="Copiato: incollalo in chat con Claude. Poi premi «Segna come consegnate».",()=>{ $("nMsg").textContent="Non riesco a copiare da qui: usa «Scarica .md»."; }); return; }
+ if (t.closest("[data-ndl]")){ const txt=claudeText(openNotes().filter(n=>!n.sent)); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/markdown"})); a.download="note-gpverse-"+new Date().toISOString().slice(0,10)+".md"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); return; }
+ if (t.closest("[data-nsent]")){ const now=Date.now(); N=N.map(n=>!n.deleted&&!n.done&&!n.sent?{...n,sent:now,u:now}:n); nChanged(); return; }
+ if (t.closest("[data-nsync]")) return nSync();
+ if (t.closest("[data-nunlink]")){ local.set("ghTok",""); setNs("local"); return; }
+ if (t.closest("[data-nlink]")){ const tok=$("ghTok").value.trim(), repo=$("nRepo").value.trim(); if(!/^[\w.-]+\/[\w.-]+$/.test(repo)) return $("nMsg").textContent="Il repo va scritto come utente/nome, es. galimbertip/nexus-dati."; if(tok.length<20) return $("nMsg").textContent="Incolla il token GitHub completo."; local.set("nRepo",repo); local.set("ghTok",tok); renderNotes(); nSync(); return; }
  if (t.id==="aiForget"){ local.set("aiKey",""); renderTips(); return; }
 });
 $("closeApp").onclick = closeApp;
+$("notesBtn").onclick = ()=>{ if (!openId && view==="notes"){ $("nTxt")?.focus(); return; } $("np").hidden = !$("np").hidden; renderPanel(); if(!$("np").hidden) setTimeout(()=>$("nTxt")?.focus(),50); };
+$("npX").onclick = ()=>{ $("np").hidden = true; };
+document.addEventListener("keydown", e=>{ if (e.target.id==="nTxt" && e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); const b=document.querySelector("[data-nsave]"); if(b) addNote(b.dataset.nsave); } });
 $("reload").onclick = ()=>{ if(openId){ loading.classList.add("on"); frame.src = byId(openId).url; } };
 const wide = () => matchMedia("(min-width:861px)").matches;
 $("burger").onclick = ()=>{ if (wide()){ const on=!document.body.classList.contains("rail"); document.body.classList.toggle("rail",on); local.set("rail",on); } else document.body.classList.toggle("navon"); };
@@ -760,6 +918,10 @@ try{ const k="GPverse", b=atob(SIG); let s=""; for(let i=0;i<b.length;i++) s+=St
 S = clean(local.get("state", S));
 render();
 checkUpdates();
+nSync();
+(async()=>{ try{ const d = self.claude?.use && !canFrame ? await self.claude.use("db") : null; if(!d) return;
+ nDoc = d.doc("nexus/note"); nDoc.onSnapshot(sn=>{ if(sn.metadata?.fromCache) return; const r = sn.exists ? (sn.data().notes||[]) : []; const m = mergeN(r, N); const changed = JSON.stringify(m)!==JSON.stringify(mergeN(r,[])); N=m; local.set("notes",N); setNs("ok"); nCounts(); renderPanel(); if(!openId&&view==="notes") renderNotes(); if(changed) nSync(); }, ()=>setNs("err","database non raggiungibile"));
+}catch(e){} })();
 const h0 = decodeURIComponent(location.hash.slice(1)); if (h0 && byId(h0)) openApp(h0);
 const timer = setTimeout(()=>{ if(!synced){ ready=true; setSync("off","Le modifiche restano su questo dispositivo. Per portarle su un altro usa «Esporta»."); } }, 10000);
 (async()=>{
