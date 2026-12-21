@@ -2,6 +2,9 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.2.3.1 — 21/12/2026
+- Quando il Nexus si aggiorna non cancella più le copie offline delle altre app GPverse (stanno tutte su galimbertip.github.io e condividono le cache)
+
 ## V.2.3.0 — 21/12/2026
 - Block notes per ogni app: idee, suggerimenti e bug, dal tasto Note in alto mentre usi l'app
 - Nuova sezione Note con tutte le note di tutte le app, divise per app
