@@ -50,7 +50,7 @@ def main():
     c.write_text(t, encoding="utf-8")
 
     r = ROOT / "README.md"
-    r.write_text(r.read_text(encoding="utf-8").replace(f"V.{old}", f"V.{v}"), encoding="utf-8")
+    r.write_text(re.sub(r"(\*\*Versione attuale:\*\* )V\.[\d.]+", lambda m: m.group(1) + "V." + v, r.read_text(encoding="utf-8")), encoding="utf-8")
 
     s = ROOT / "sw.js"
     s.write_text(s.read_text(encoding="utf-8").replace(f"gpverse-nexus-{old}", f"gpverse-nexus-{v}").replace(f"V.{old}", f"V.{v}"), encoding="utf-8")
