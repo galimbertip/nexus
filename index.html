@@ -2,9 +2,9 @@
 <!--
   ============================================================
    GPverse Nexus — il raccoglitore di tutte le app GPverse
-   Un'app GPverse · firmata GPverse · V.2.3.1
+   Un'app GPverse · firmata GPverse · V.2.4.0
    (c) GPverse. Tutti i diritti riservati.
-   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFZcQw==
+   Firma criptata: AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFFcQw==
    Versioni: V.major.minor.patch — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni
   ============================================================
 -->
@@ -15,7 +15,7 @@
 <title>GPverse Nexus</title>
 <meta name="claude:search" content="GPverse Nexus è il raccoglitore di tutte le app e i giochi GPverse: a sinistra l'albero di categorie, sottocategorie e app, a destra l'app aperta dentro la finestra. Sul telefono il menù si apre con l'hamburger. Ha una sezione Consigli che segnala doppioni, app complementari e app poco usate. Look scuro professionale, simile a un launcher o a un IDE con barra laterale.">
 <meta name="author" content="GPverse">
-<meta name="generator" content="GPverse Nexus V.2.3.1">
+<meta name="generator" content="GPverse Nexus V.2.4.0">
 <meta name="theme-color" content="#0b0d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -74,6 +74,15 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 .row:hover{background:var(--hover)}
 .row.on{background:#162a33;color:#fff;box-shadow:inset 2px 0 0 var(--acc)}
 .row span.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{position:absolute;right:32px;top:5px;width:28px;min-height:28px;padding:0;border:0;background:none;color:var(--dim);opacity:0;border-radius:6px;display:grid;place-items:center}
+.star svg{width:15px;height:15px}
+.star.on{opacity:1}
+.ai:hover .star,.star:focus-visible{opacity:1}
+.star:hover{background:var(--line);color:var(--ink)}
+@media (hover:none){.star{opacity:1}}
+.row{padding-right:62px!important}
+body.rail .star{display:none}
+.d0.fav>.gh{color:var(--yel)}
 .more{position:absolute;right:4px;top:5px;width:28px;min-height:28px;padding:0;border:0;background:none;color:var(--dim);opacity:0;border-radius:6px}
 .ai:hover .more,.more:focus-visible,.row.on+.more{opacity:1}
 .more:hover{color:var(--ink);background:var(--line)}
@@ -204,6 +213,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
   <div class="acts" id="acts" hidden>
    <button id="reload" aria-label="Ricarica l'app" title="Ricarica"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
    <a id="extA" href="#" target="_blank" rel="noopener" aria-label="Apri in una finestra a parte" title="Apri a parte"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+   <button id="favBtn" aria-label="Aggiungi ai preferiti" title="Aggiungi ai preferiti"></button>
    <button id="fsBtn" aria-label="Schermo intero" title="Schermo intero"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
    <button id="closeApp" aria-label="Chiudi l'app" title="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
@@ -332,9 +342,14 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000
 
 <script>
 {
-const VERSION = "2.3.1";
-const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFZcQg==";
+const VERSION = "2.4.0";
+const SIG = "AAAAAAAAAGceEx0HAEU7cF4GW1MiFyYTFwEWRTtwEAwAHgQzP1YiIgUANSMTRQ5TM2liWFFcQw==";
 const CHANGELOG = [
+ {v:"2.4.0", d:"30/12/2026", items:[
+  "App preferite: tocca la stellina accanto a un'app e la ritrovi in cima al menù e in Home",
+  "La stellina c'è anche in alto quando l'app è aperta e nel menù ⋯",
+  "Corretto: «Nascondi dal Nexus» nel menù ⋯ ora nasconde davvero l'app"
+ ]},
  {v:"2.3.1", d:"21/12/2026", items:[
   "Quando il Nexus si aggiorna non cancella più le copie offline delle altre app GPverse (Sipario e le altre si aprono anche senza rete)"
  ]},
@@ -479,7 +494,7 @@ const KB = [
 const KIND = {incluso:["Inclusa in un'altra","#f87171"], doppione:["Doppione","#f87171"], sovrapposte:["Si sovrappongono","#fbbf24"], complementari:["Complementari","#22d3ee"], miglioria:["Miglioria","#a78bfa"], attenzione:["Attenzione","#fbbf24"], uso:["Uso","#34d399"], struttura:["Ordine","#a78bfa"], ai:["Claude","#ff3ea5"]};
 
 /* ---------- stato ---------- */
-let S = {v:3, cats:DEF_CATS, place:{}, custom:[], hidden:[], dismissed:[]};
+let S = {v:4, cats:DEF_CATS, place:{}, custom:[], hidden:[], dismissed:[], fav:[]};
 let ready=false, db=null, ref=null, synced=false, moving=null, openId=null, view="home";
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -493,12 +508,16 @@ const clean = o => {
  if (v < 3) cs = [...cs, ...DEF_CATS.filter(d=>d.parent && !cs.some(c=>c.id===d.id) && cs.some(c=>c.id===d.parent))];
  const tops = new Set(cs.filter(c=>!c.parent).map(c=>c.id));
  cs = cs.map(c=>({id:c.id,name:c.name,...(c.parent && tops.has(c.parent) && c.parent!==c.id ? {parent:c.parent} : {})}));
- return {v:3, cats:cs, place:o?.place&&typeof o.place==="object"?o.place:{}, hidden:strs(o?.hidden), dismissed:strs(o?.dismissed),
+ return {v:4, cats:cs, place:o?.place&&typeof o.place==="object"?o.place:{}, hidden:strs(o?.hidden), dismissed:strs(o?.dismissed), fav:[...new Set(strs(o?.fav))],
   custom:Array.isArray(o?.custom)?o.custom.filter(a=>a&&a.id&&/^https:\/\//.test(a.url||"")).map(a=>({id:String(a.id),name:String(a.name||"App"),url:String(a.url),desc:String(a.desc||""),icon:/^https:\/\//.test(a.icon||"")?String(a.icon):""})):[]};
 };
 
 const every = () => [...APPS, ...S.custom];
 const all = () => every().filter(a=>!S.hidden.includes(a.id));
+const isFav = id => S.fav.includes(id);
+const favs = () => S.fav.map(id=>byId(id)).filter(a=>a && !S.hidden.includes(a.id));
+function toggleFav(id){ if (!guard()) return; S.fav = isFav(id) ? S.fav.filter(x=>x!==id) : [...S.fav, id]; save(); favBtn(); }
+const STAR = on => `<svg class="i" viewBox="0 0 24 24" style="${on?"fill:var(--yel);stroke:var(--yel)":""}"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8l-5.5 2.9 1.2-6.1-4.5-4.2 6.1-.8z"/></svg>`;
 const byId = id => every().find(a=>a.id===id);
 const catOf = a => { const c = S.place[a.id] ?? a.cat; return S.cats.some(x=>x.id===c) ? c : NONE.id; };
 const tops = () => S.cats.filter(c=>!c.parent);
@@ -518,7 +537,7 @@ function setSync(kind, t){ syncTxt = kind==="ok" ? "<b>●</b> Sincronizzato tra
 /* ---------- barra laterale ad albero ---------- */
 let collapsed = local.get("collapsed", []);
 function appRow(a){
- return `<li class="ai"><button class="row ${a.id===openId?"on":""}" data-app="${esc(a.id)}" title="${esc(a.name+(a.desc?" — "+a.desc:""))}"><span class="ic ${updated(a)?"upd":""}">${icon(a)}</span><span class="nm">${esc(a.name)}</span>${updated(a)?`<i class="led" title="Aggiornata il ${esc(fmt(updated(a)))}"></i>`:""}</button><button class="more" data-move="${esc(a.id)}" aria-label="Sposta o nascondi ${esc(a.name)}">⋯</button></li>`;
+ return `<li class="ai"><button class="row ${a.id===openId?"on":""}" data-app="${esc(a.id)}" title="${esc(a.name+(a.desc?" — "+a.desc:""))}"><span class="ic ${updated(a)?"upd":""}">${icon(a)}</span><span class="nm">${esc(a.name)}</span>${updated(a)?`<i class="led" title="Aggiornata il ${esc(fmt(updated(a)))}"></i>`:""}</button><button class="star ${isFav(a.id)?"on":""}" data-fav="${esc(a.id)}" aria-label="${isFav(a.id)?"Togli dai preferiti":"Aggiungi ai preferiti"} ${esc(a.name)}" aria-pressed="${isFav(a.id)}" title="${isFav(a.id)?"Togli dai preferiti":"Aggiungi ai preferiti"}">${STAR(isFav(a.id))}</button><button class="more" data-move="${esc(a.id)}" aria-label="Sposta o nascondi ${esc(a.name)}">⋯</button></li>`;
 }
 const chev = '<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
 function group(c, list, depth, q){
@@ -534,7 +553,9 @@ function renderTree(){
  const q = $("q").value.trim().toLowerCase();
  const list = all().filter(a => !q || (a.name+" "+(a.desc||"")+" "+(TAGS[a.id]||[]).join(" ")).toLowerCase().includes(q));
  const gs = [...tops(), ...(all().some(a=>catOf(a)===NONE.id)?[NONE]:[])];
- $("tree").innerHTML = gs.map(c=>group(c,list,0,q)).join("") || `<li class="hint" style="padding:8px">Nessuna app trovata.</li>`;
+ const fl = favs().filter(a=>list.includes(a));
+ const favHtml = fl.length ? `<li class="d0 fav ${!q&&collapsed.includes("_fav")?"closed":""}"><button class="gh" data-tog="_fav" aria-expanded="${q||!collapsed.includes("_fav")}">${chev}★ Preferiti<em>${fl.length}</em></button><ul>${fl.map(appRow).join("")}</ul></li>` : "";
+ $("tree").innerHTML = favHtml + gs.map(c=>group(c,list,0,q)).join("") || `<li class="hint" style="padding:8px">Nessuna app trovata.</li>`;
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", !openId && t.dataset.view===view));
 }
 
@@ -550,6 +571,8 @@ function renderHome(){
   <button class="card" data-view="tips" style="width:auto;min-width:200px"><span><b style="color:var(--pink)">${nTips} consigli</b><small>Doppioni, app complementari, cose da sistemare</small></span></button></div>`;
  const upd = all().filter(a=>updated(a));
  if (upd.length) h += `<h2>Aggiornate dall'ultima volta <i>${upd.length}</i> <button data-seenall style="margin-left:auto;min-height:28px;font-size:12px;text-transform:none;letter-spacing:0">Segna tutte come viste</button></h2><div class="cards">${upd.map(card).join("")}</div>`;
+ const fv = favs();
+ h += fv.length ? `<h2>★ Preferiti <i>${fv.length}</i></h2><div class="cards">${fv.map(card).join("")}</div>` : `<h2>★ Preferiti</h2><p class="hint">Tocca la stellina accanto a un'app, nel menù a sinistra o in alto quando è aperta, e la ritrovi qui e in cima al menù.</p>`;
  if (rec.length) h += `<h2>Aperte di recente</h2><div class="cards">${rec.map(card).join("")}</div>`;
  for (const c of [...tops(), NONE]){
   const ids = [c.id, ...kids(c.id).map(k=>k.id)];
@@ -631,7 +654,7 @@ function openApp(id){
  const u=local.get("uses",{}); u[id]={n:(u[id]?.n||0)+1,t:Date.now()}; local.set("uses",u);
  markSeen(a); nCounts(); renderPanel();
  const r=local.get("recent",[]).filter(x=>x!==id); r.unshift(id); local.set("recent",r.slice(0,8));
- $("barIc").hidden=false; $("barIc").innerHTML=icon(a); $("barT").textContent=a.name; $("barS").textContent=pathOf(a);
+ favBtn(); $("barIc").hidden=false; $("barIc").innerHTML=icon(a); $("barT").textContent=a.name; $("barS").textContent=pathOf(a);
  $("acts").hidden=false; $("extA").href=a.url;
  try{ history.replaceState(null,"","#"+id) }catch(e){}
  if (canFrame){
@@ -766,6 +789,8 @@ const open = id => $(id).classList.add("open");
 const close = el => el.closest(".modal").classList.remove("open");
 document.addEventListener("click", e=>{
  const t = e.target;
+ const fb = t.closest("[data-fav]"); if (fb){ toggleFav(fb.dataset.fav); if (fb.hasAttribute("data-close")) close(fb); return; }
+ const hd = t.closest("[data-hide]"); if (hd){ if(!guard())return; S.hidden=[...new Set([...S.hidden,hd.dataset.hide])]; if(openId===hd.dataset.hide) closeApp(); save(); if (hd.hasAttribute("data-close")) close(hd); return; }
  if (t.closest("[data-close]")) return close(t.closest("[data-close]"));
  if (t.classList.contains("modal")) return t.classList.remove("open");
  const m = t.closest("[data-move]"); if (m) return openMove(m.dataset.move);
@@ -773,7 +798,6 @@ document.addEventListener("click", e=>{
  const vw = t.closest("[data-view]"); if (vw) return show(vw.dataset.view);
  const tg = t.closest("[data-tog]"); if (tg){ const id=tg.dataset.tog; collapsed = collapsed.includes(id)?collapsed.filter(x=>x!==id):[...collapsed,id]; local.set("collapsed",collapsed); renderTree(); return; }
  const to = t.closest("[data-to]"); if (to){ S.place[moving]=to.dataset.to; save(); close(to); if(openId===moving) $("barS").textContent=pathOf(byId(moving)); return; }
- const hd = t.closest("[data-hide]"); if (hd){ if(!guard())return; S.hidden=[...new Set([...S.hidden,hd.dataset.hide])]; if(openId===hd.dataset.hide) closeApp(); save(); return; }
  const uh = t.closest("[data-unhide]"); if (uh){ S.hidden=S.hidden.filter(x=>x!==uh.dataset.unhide); save(); return; }
  const ds = t.closest("[data-dismiss]"); if (ds){ if(!guard())return; S.dismissed=[...new Set([...S.dismissed,ds.dataset.dismiss])]; save(); return; }
  if (t.closest("[data-seenall]")){ all().forEach(markSeen); render(); return; }
@@ -793,6 +817,8 @@ document.addEventListener("click", e=>{
  if (t.id==="aiForget"){ local.set("aiKey",""); renderTips(); return; }
 });
 $("closeApp").onclick = closeApp;
+function favBtn(){ const b=$("favBtn"); if(!openId||!b) return; const on=isFav(openId); b.innerHTML=STAR(on); b.title=b.ariaLabel=on?"Togli dai preferiti":"Aggiungi ai preferiti"; b.setAttribute("aria-pressed",on); }
+$("favBtn").onclick = ()=>{ if(openId) toggleFav(openId); };
 $("notesBtn").onclick = ()=>{ if (!openId && view==="notes"){ $("nTxt")?.focus(); return; } $("np").hidden = !$("np").hidden; renderPanel(); if(!$("np").hidden) setTimeout(()=>$("nTxt")?.focus(),50); };
 $("npX").onclick = ()=>{ $("np").hidden = true; };
 document.addEventListener("keydown", e=>{ if (e.target.id==="nTxt" && e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); const b=document.querySelector("[data-nsave]"); if(b) addNote(b.dataset.nsave); } });
@@ -849,7 +875,7 @@ function openMove(id){
  $("tMove").firstChild.textContent = "«"+a.name+"» ";
  $("mvOpts").innerHTML = catOpts(catOf(a)); $("mvNew").value="";
  const custom = S.custom.some(x=>x.id===id);
- $("mvExtra").innerHTML = `<button data-hide="${esc(id)}" data-close>Nascondi dal Nexus</button>` + (custom?`<button class="danger" id="mvDel">Togli dal Nexus</button>`:"");
+ $("mvExtra").innerHTML = `<button data-fav="${esc(id)}" data-close>${isFav(id)?"Togli dai preferiti":"★ Aggiungi ai preferiti"}</button><button data-hide="${esc(id)}" data-close>Nascondi dal Nexus</button>` + (custom?`<button class="danger" id="mvDel">Togli dal Nexus</button>`:"");
  if (custom) $("mvDel").onclick=()=>{ S.custom=S.custom.filter(x=>x.id!==id); delete S.place[id]; if(openId===id) closeApp(); save(); $("mMove").classList.remove("open"); };
  open("mMove");
 }

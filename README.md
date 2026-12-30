@@ -2,13 +2,14 @@
 
 Il raccoglitore di tutte le app GPverse: un'unica app da installare su PC e telefono, da cui si aprono tutte le altre, divise in categorie. Prende il posto di GPverse Arcade.
 
-**Versione attuale:** V.2.3.1 · App online: https://galimbertip.github.io/nexus/
+**Versione attuale:** V.2.4.0 · App online: https://galimbertip.github.io/nexus/
 
 > GPverse — Nexus — firmata GPverse
 
 ## Cosa fa
 
 - **Vista divisa**: a sinistra l'albero categorie › sottocategorie › app, a destra l'app aperta dentro il Nexus. La barra di sinistra si raccoglie in una striscia di icone e l'app può andare a schermo intero. Sul telefono il menù si apre con l'hamburger e l'app occupa tutto lo schermo.
+- **Preferiti**: la stellina accanto a un'app la mette in cima al menù e in Home.
 - **Categorie e sottocategorie**: si creano, si rinominano, si riordinano e si eliminano. Ogni app si sposta dal tasto **⋯** e si può nascondere senza perderla.
 - **+ Aggiungi app**: nome, link, descrizione, icona e, sempre, la categoria, esistente o nuova.
 - **Icone originali** di ogni app; quelle senza un'icona propria mostrano il logo GPverse.

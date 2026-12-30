@@ -32,7 +32,7 @@ Le parti principali di `index.html`, nell'ordine in cui compaiono nello script:
 - `HAS_ICON`: id delle app che hanno un file in `icons/apps/`
 - `DEF_CATS`: categorie e sottocategorie di partenza. Una sottocategoria ha `parent`; c'è un solo livello di annidamento
 - `TAGS` e `KB`: il "cervello" dei **Consigli**. `TAGS` dice cosa fa ogni app, e da lì si trovano da sole le sovrapposizioni; `KB` contiene i legami noti, cioè app incluse in altre, complementari o doppioni
-- stato utente `S` (categorie, spostamenti, app aggiunte, nascoste, consigli ignorati): salvato nel browser e portabile con «Esporta». Quando cambi la forma di `S`, alza `S.v` e aggiungi la migrazione in `clean()`
+- stato utente `S` (categorie, spostamenti, app aggiunte, nascoste, preferite `fav`, consigli ignorati): salvato nel browser e portabile con «Esporta». Quando cambi la forma di `S`, alza `S.v` e aggiungi la migrazione in `clean()`
 - **Note** (block notes idee/bug/suggerimenti per ogni app): sincronizzate nel file `note.json` del repo privato `galimbertip/nexus-dati`, tramite la GitHub Contents API con un token *fine-grained* che Paolo incolla su ogni dispositivo. L'unione avviene per `id` e vince la modifica più recente (`u`); le eliminazioni restano come segnaposto con `deleted:true`
 - **App aggiornate** (led rosa): una sola chiamata a `api.github.com/users/galimbertip/repos`, al massimo ogni 30 minuti. Confronta `pushed_at` con l'ultima apertura dell'app
 

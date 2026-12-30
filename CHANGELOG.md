@@ -2,6 +2,11 @@
 
 Schema **V.major.minor.patch** — major: cambi grossi · minor: nuove app o funzioni · patch: correzioni.
 
+## V.2.4.0 — 30/12/2026
+- App preferite: tocca la stellina accanto a un'app e la ritrovi in cima al menù e in Home
+- La stellina c'è anche in alto quando l'app è aperta e nel menù ⋯
+- Corretto: «Nascondi dal Nexus» nel menù ⋯ ora nasconde davvero l'app
+
 ## V.2.3.1 — 21/12/2026
 - Quando il Nexus si aggiorna non cancella più le copie offline delle altre app GPverse (stanno tutte su galimbertip.github.io e condividono le cache)
 
